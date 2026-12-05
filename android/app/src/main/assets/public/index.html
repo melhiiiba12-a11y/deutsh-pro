@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeutschPro (A1 - B1) | الموسوعة الشاملة لتعلم اللغة الألمانية</title>
+  <!-- Tailwind CSS with Dark Mode Class -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo for Arabic & Plus Jakarta Sans for German -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            german: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+    .de-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulseWave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .speaking-bar {
+      animation: pulseWave 0.65s infinite ease-in-out;
+    }
+    .speaking-bar:nth-child(2) { animation-delay: 0.15s; }
+    .speaking-bar:nth-child(3) { animation-delay: 0.3s; }
+    .speaking-bar:nth-child(4) { animation-delay: 0.45s; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Top Header -->
+  <header class="bg-slate-900 dark:bg-slate-950 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-800 via-red-600 to-amber-500 p-0.5 shadow-md flex items-center justify-center shrink-0">
+          <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center font-german font-extrabold text-amber-400 text-lg">
+            DE
+          </div>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2">
+            <span>DeutschPro</span>
+            <span class="text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-full">A1 – B1</span>
+          </h1>
+          <p class="text-xs text-slate-400 hidden sm:block">الموسوعة المتكاملة لتعلم الألمانية من الصفر حتى الإتقان</p>
+        </div>
+      </div>
+
+      <!-- Global Progress Bar (Desktop) -->
+      <div class="hidden lg:flex flex-col w-56 bg-slate-800/80 px-3.5 py-2 rounded-xl border border-slate-700/80">
+        <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+          <span class="text-slate-300">التقدم الإجمالي</span>
+          <span id="global-progress-pct" class="text-emerald-400">0%</span>
+        </div>
+        <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="bg-gradient-to-l from-emerald-400 to-amber-400 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Controls: Audio Speed, Dark Mode, XP -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Audio Wave Visualizer when speaking -->
+        <div id="global-wave" class="hidden items-center gap-0.5 h-5 px-2.5 bg-amber-500/20 border border-amber-500/40 rounded-lg" title="جاري النطق...">
+          <span class="w-1 h-3.5 bg-amber-400 rounded-full speaking-bar"></span>
+          <span class="w-1 h-3.5 bg-amber-400 rounded-full speaking-bar"></span>
+          <span class="w-1 h-3.5 bg-amber-400 rounded-full speaking-bar"></span>
+          <span class="w-1 h-3.5 bg-amber-400 rounded-full speaking-bar"></span>
+        </div>
+
+        <!-- Speech Rate Selector -->
+        <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700" title="سرعة النطق الصوتي">
+          <button onclick="setSpeechRate(1.0)" id="rate-normal" class="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950">
+            1.0x
+          </button>
+          <button onclick="setSpeechRate(0.7)" id="rate-slow" class="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">
+            0.7x بطيء
+          </button>
+        </div>
+
+        <!-- Dark/Light Mode Toggle -->
+        <button onclick="toggleDarkMode()" id="theme-toggle-btn" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 flex items-center justify-center transition" title="تبديل الوضع الليلي/النهاري">
+          <i id="theme-icon" class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- XP Counter -->
+        <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl">
+          <i class="fa-solid fa-bolt text-amber-400 text-sm"></i>
+          <span id="xp-display" class="font-extrabold text-sm text-amber-300">0 XP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Selector Bar -->
+    <div class="bg-slate-800/90 dark:bg-slate-900 border-t border-slate-700/70">
+      <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <span class="text-xs font-bold text-slate-400 ml-1 whitespace-nowrap">المستوى الدراسي:</span>
+          <button onclick="selectLevel('A1')" id="lvl-btn-A1" class="lvl-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-amber-500 text-slate-950 shadow">
+            <span class="font-german font-extrabold">A1</span>
+            <span>المبتدئ - الأساسيات</span>
+          </button>
+          <button onclick="selectLevel('A2')" id="lvl-btn-A2" class="lvl-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-slate-700/70 text-slate-200 hover:bg-slate-700">
+            <span class="font-german font-extrabold">A2</span>
+            <span>ما قبل المتوسط</span>
+          </button>
+          <button onclick="selectLevel('B1')" id="lvl-btn-B1" class="lvl-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-slate-700/70 text-slate-200 hover:bg-slate-700">
+            <span class="font-german font-extrabold">B1</span>
+            <span>المتوسط - الطلاقة</span>
+          </button>
+        </div>
+
+        <!-- Saved Flashcards Quick Counter -->
+        <button onclick="selectTab('vocabulary', true)" class="hidden md:flex items-center gap-2 text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 px-3.5 py-1.5 rounded-xl transition">
+          <i class="fa-solid fa-bookmark"></i>
+          <span>كلماتي المحفوظة (<span id="saved-words-count">0</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Section Tabs -->
+  <nav class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-[106px] sm:top-[114px] z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 flex items-center gap-1.5 sm:gap-2 py-2 overflow-x-auto no-scrollbar">
+      <button onclick="selectTab('lessons')" id="tab-lessons" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 shadow-sm">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>الدروس والوحدات (8)</span>
+      </button>
+      <button onclick="selectTab('vocabulary')" id="tab-vocabulary" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i class="fa-solid fa-spell-check text-amber-500"></i>
+        <span>قاموس المفردات</span>
+      </button>
+      <button onclick="selectTab('grammar')" id="tab-grammar" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i class="fa-solid fa-scale-balanced text-indigo-500"></i>
+        <span>موسوعة القواعد</span>
+      </button>
+      <button onclick="selectTab('reading')" id="tab-reading" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i class="fa-solid fa-book-open-reader text-emerald-500"></i>
+        <span>نصوص القراءة (4)</span>
+      </button>
+      <button onclick="selectTab('exercises')" id="tab-exercises" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i class="fa-solid fa-circle-check text-rose-500"></i>
+        <span>بنك التمارين</span>
+      </button>
+      <button onclick="selectTab('translator')" id="tab-translator" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i class="fa-solid fa-language text-sky-500"></i>
+        <span>المترجم الذكي</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-sm font-semibold">
+      <i id="toast-icon" class="fa-solid fa-circle-info text-amber-400"></i>
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+    <!-- Level Overview Banner -->
+    <div id="level-banner" class="mb-6 bg-gradient-to-l from-slate-900 via-slate-800 to-slate-900 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-700/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span id="banner-badge" class="px-2.5 py-0.5 rounded-lg bg-amber-500 text-slate-950 font-german font-extrabold text-xs">A1</span>
+          <h2 id="banner-title" class="text-lg sm:text-xl font-extrabold">المستوى المبتدئ (A1)</h2>
+        </div>
+        <p id="banner-desc" class="text-slate-300 text-sm leading-relaxed max-w-3xl"></p>
+      </div>
+      <div class="flex items-center gap-4 bg-slate-950/60 px-4 py-3 rounded-xl border border-slate-700/70 shrink-0">
+        <div class="text-right">
+          <div class="text-xs text-slate-400">الوحدات المكتملة</div>
+          <div id="level-lessons-progress" class="text-sm font-extrabold text-emerald-400">0 / 8 وحدات</div>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-lg">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Section Render Area -->
+    <div id="app-content"></div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 dark:bg-slate-950 text-slate-400 py-6 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">DeutschPro (A1 – B1)</span>
+        <span>•</span>
+        <span>الموسوعة الشاملة لتعلم اللغة الألمانية للناطقين بالعربية</span>
+      </div>
+      <div class="text-slate-500">
+        24 وحدة دراسية • قاموس مصنف مع بطاقات المراجعة • قواعد شاملة • نصوص صوتية • بنك تمارين
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. COMPREHENSIVE ENCYCLOPEDIA DATA (A1, A2, B1)
+    // =========================================================================
+    const encyclopedia = {
+      A1: {
+        title: "المستوى المبتدئ - الأساسيات (A1 - Anfänger)",
+        description: "8 وحدات تأسيسية متكاملة تغطي التحية، العائلة، الطعام، السكن، الوقت، الطقس، المواصلات، والصحة، مع قواعد A1 الأساسية.",
+        lessons: [
+          {
+            id: "a1-u1", num: 1, icon: "fa-handshake",
+            title: "التحية والتعارف والأرقام (Begrüßung, Vorstellung & Zahlen)",
+            summary: "تعلم كيف تقدم نفسك، تسأل عن الحال، وتستخدم الأرقام من 0 إلى 100.",
+            dialogue: [
+              { speaker: "Lukas", de: "Hallo! Ich heiße Lukas. Wie heißt du?", ar: "مرحباً! أنا اسمي لوكاس. ما اسمك؟" },
+              { speaker: "Amira", de: "Hallo Lukas! Ich bin Amira. Freut mich, dich kennenzulernen.", ar: "مرحباً لوكاس! أنا أميرة. تشرفت بمعرفتك." },
+              { speaker: "Lukas", de: "Woher kommst du, Amira, und wie alt bist du?", ar: "من أين أنتِ يا أميرة، وكم عمركِ؟" },
+              { speaker: "Amira", de: "Ich komme aus Marokko und bin zweiundzwanzig Jahre alt. Und du?", ar: "أنا من المغرب وعمري اثنان وعشرون عاماً. وأنت؟" },
+              { speaker: "Lukas", de: "Ich komme aus Deutschland und wohne hier in Berlin. Auf Wiedersehen!", ar: "أنا من ألمانيا وأسكن هنا في برلين. إلى اللقاء!" }
+            ],
+            keyWords: [
+              { de: "Guten Tag / Guten Morgen", ar: "نهارك سعيد / صباح الخير" },
+              { de: "Woher kommst du?", ar: "من أين أنت؟" },
+              { de: "Ich wohne in...", ar: "أنا أسكن في..." },
+              { de: "eins, zwei, drei, zehn, zwanzig, hundert", ar: "واحد، اثنان، ثلاثة، عشرة، عشرون، مئة" }
+            ],
+            grammarTip: "لتقديم نفسك استخدم: Ich heiße... أو Ich bin... ولتصريف الفعل kommen مع ich نضع (-e): Ich komme، ومع du نضع (-st): Du kommst."
+          },
+          {
+            id: "a1-u2", num: 2, icon: "fa-people-roof",
+            title: "العائلة والمهن (Familie & Berufe)",
+            summary: "التعرف على أفراد العائلة، أدوات الملكية (mein/dein)، وأسماء المهن الشائعة.",
+            dialogue: [
+              { speaker: "Sara", de: "Hast du Geschwister, Karim?", ar: "هل لديك إخوة يا كريم؟" },
+              { speaker: "Karim", de: "Ja, ich habe einen Bruder und eine Schwester. Mein Bruder ist Ingenieur.", ar: "نعم، لدي أخ واحد وأخت واحدة. أخي مهندس." },
+              { speaker: "Sara", de: "Und was machen deine Eltern beruflich?", ar: "وماذا يعمل والداك؟" },
+              { speaker: "Karim", de: "Mein Vater arbeitet als Arzt und meine Mutter ist Lehrerin.", ar: "أبي يعمل كطبيب وأمي معلمة." }
+            ],
+            keyWords: [
+              { de: "die Eltern (Vater & Mutter)", ar: "الوالدان (الأب والأم)" },
+              { de: "die Geschwister (Bruder & Schwester)", ar: "الإخوة (الأخ والأخت)" },
+              { de: "der Arzt / die Ärztin", ar: "الطبيب / الطبيبة" },
+              { de: "der Lehrer / die Lehrerin", ar: "المعلم / المعلمة" }
+            ],
+            grammarTip: "لتأنيث المهن في الألمانية نضيف غالباً (-in) في نهاية الاسم المذكر: der Student → die Studentin."
+          },
+          {
+            id: "a1-u3", num: 3, icon: "fa-cart-shopping",
+            title: "الطعام والشراب والتسوق (Essen, Trinken & Einkaufen)",
+            summary: "التسوق في السوبرماركت، السؤال عن الأسعار، وطلب الطعام في المقهى.",
+            dialogue: [
+              { speaker: "Verkäufer", de: "Guten Tag! Was möchten Sie bitte?", ar: "نهارك سعيد! ماذا تود من فضلك؟" },
+              { speaker: "Kundin", de: "Ich hätte gerne ein Kilo Äpfel, zwei Brote und eine Flasche Wasser.", ar: "أود كيلو من التفاح، رغيفين من الخبز، وزجاجة ماء." },
+              { speaker: "Verkäufer", de: "Gerne! Möchten Sie sonst noch etwas?", ar: "بكل سرور! هل تودين أي شيء آخر؟" },
+              { speaker: "Kundin", de: "Nein, danke. Wie viel kostet alles zusammen?", ar: "لا، شكراً. كم يكلف كل شيء معاً؟" },
+              { speaker: "Verkäufer", de: "Das macht zusammen sechs Euro fünfzig.", ar: "المجموع ستة يورو وخمسون سنتاً." }
+            ],
+            keyWords: [
+              { de: "das Brot / der Käse / die Milch", ar: "الخبز / الجبن / الحليب" },
+              { de: "das Obst und das Gemüse", ar: "الفواكه والخضروات" },
+              { de: "Wie viel kostet das?", ar: "كم يكلف هذا؟" },
+              { de: "Ich möchte bezahlen, bitte.", ar: "أريد أن أدفع، من فضلك." }
+            ],
+            grammarTip: "بعد أفعال الطلب مثل (möchten / kaufen / essen) يأتي المفعول به في حالة النصب (Akkusativ)، حيث يتغير der إلى den."
+          },
+          {
+            id: "a1-u4", num: 4, icon: "fa-house-chimney",
+            title: "السكن والأثاث (Wohnen & Möbel)",
+            summary: "وصف الشقة والغرف، قطع الأثاث، والصفات الأساسية لوصف المنزل.",
+            dialogue: [
+              { speaker: "Omar", de: "Wie ist deine neue Wohnung, Nadia?", ar: "كيف هي شقتك الجديدة يا نادية؟" },
+              { speaker: "Nadia", de: "Sie ist sehr hell und modern. Sie hat drei Zimmer, eine Küche und ein Bad.", ar: "إنها مشرقة جداً وعصرية. تحتوي على ثلاث غرف ومطبخ وحمام." },
+              { speaker: "Omar", de: "Ist die Miete teuer?", ar: "هل الإيجار غالٍ؟" },
+              { speaker: "Nadia", de: "Nein, sie kostet 650 Euro warm. Es gibt auch einen schönen Balkon.", ar: "لا، تكلف 650 يورو شاملة التدفئة. يوجد أيضاً شرفة جميلة." }
+            ],
+            keyWords: [
+              { de: "das Wohnzimmer / das Schlafzimmer", ar: "غرفة المعيشة / غرفة النوم" },
+              { de: "der Tisch / der Stuhl / das Bett", ar: "الطاولة / الكرسي / السرير" },
+              { de: "die Miete (kalt / warm)", ar: "الإيجار (بدون تدفئة / شامل التدفئة)" },
+              { de: "groß ≠ klein / hell ≠ dunkel", ar: "كبير ≠ صغير / مشرق ≠ مظلم" }
+            ],
+            grammarTip: "تعبير (Es gibt + Akkusativ) يعني 'يوجد': Es gibt einen Balkon (مذكر)، Es gibt eine Küche (مؤنث)."
+          },
+          {
+            id: "a1-u5", num: 5, icon: "fa-clock",
+            title: "الوقت والأيام والروتين اليومي (Zeit, Wochentage & Alltag)",
+            summary: "السؤال عن الساعة، أيام الأسبوع، والأفعال المنفصلة في الحياة اليومية.",
+            dialogue: [
+              { speaker: "Jonas", de: "Entschuldigung, wie spät ist es jetzt?", ar: "عفواً، كم الساعة الآن؟" },
+              { speaker: "Mona", de: "Es ist halb neun. Wann beginnt dein Deutschkurs?", ar: "إنها الثامنة والنصف. متى يبدأ كورس الألمانية الخاص بك؟" },
+              { speaker: "Jonas", de: "Der Kurs fängt um neun Uhr an. Ich muss mich beeilen!", ar: "يبدأ الكورس في الساعة التاسعة. يجب أن أستعجل!" },
+              { speaker: "Mona", de: "Und was machst du am Abend?", ar: "وماذا تفعل في المساء؟" },
+              { speaker: "Jonas", de: "Am Abend kaufe ich ein, koche etwas und sehe ein bisschen fern.", ar: "في المساء أتسوق، أطبخ شيئاً، وأشاهد التلفاز قليلاً." }
+            ],
+            keyWords: [
+              { de: "Montag, Dienstag, Mittwoch, Donnerstag, Freitag", ar: "الإثنين، الثلاثاء، الأربعاء، الخميس، الجمعة" },
+              { de: "das Wochenende (Samstag & Sonntag)", ar: "عطلة نهاية الأسبوع (السبت والأحد)" },
+              { de: "aufstehen / einkaufen / fernsehen", ar: "يستيقظ / يتسوق / يشاهد التلفاز" },
+              { de: "um acht Uhr / am Morgen", ar: "في الساعة الثامنة / في الصباح" }
+            ],
+            grammarTip: "الأفعال المنفصلة (Trennbare Verben) مثل aufstehen تنفصل في الحاضر: Ich stehe um 7 Uhr auf."
+          },
+          {
+            id: "a1-u6", num: 6, icon: "fa-cloud-sun-rain",
+            title: "الطقس والفصول والملابس (Wetter, Jahreszeiten & Kleidung)",
+            summary: "التحدث عن حالة الجو، فصول السنة الأربعة، واختيار الملابس المناسبة.",
+            dialogue: [
+              { speaker: "Lina", de: "Wie ist das Wetter heute draußen?", ar: "كيف هو الطقس اليوم في الخارج؟" },
+              { speaker: "Tarek", de: "Es ist kalt und es regnet. Zieh unbedingt deine warme Jacke an!", ar: "الجو بارد وتمطر. ارتدِ سترتك الدافئة بالتأكيد!" },
+              { speaker: "Lina", de: "Oh, schade! Ich mag den Sommer viel lieber als den Winter.", ar: "أوه، للأسف! أنا أحب الصيف أكثر بكثير من الشتاء." },
+              { speaker: "Tarek", de: "Im Sommer scheint die Sonne und wir können im Park ein Eis essen.", ar: "في الصيف تشرق الشمس ويمكننا أكل المثلجات في الحديقة." }
+            ],
+            keyWords: [
+              { de: "der Frühling / der Sommer / der Herbst / der Winter", ar: "الربيع / الصيف / الخريف / الشتاء" },
+              { de: "Die Sonne scheint. / Es schneit.", ar: "الشمس تشرق. / إنها تثلج." },
+              { de: "die Jacke / die Hose / das Hemd / die Schuhe", ar: "السترة / البنطال / القميص / الأحذية" },
+              { de: "warm ≠ kalt / sonnig ≠ bewölkt", ar: "دافئ ≠ بارد / مشمس ≠ غائم" }
+            ],
+            grammarTip: "مع الفصول والشهور وأوقات اليوم نستخدم حرف الجر (im): im Sommer, im Januar, im Morgen (باستثناء in der Nacht)."
+          },
+          {
+            id: "a1-u7", num: 7, icon: "fa-bus",
+            title: "المواصلات والاتجاهات في المدينة (Verkehr & Orientierung)",
+            summary: "وسائل النقل العامة، السؤال عن الطريق، واستخدام صيغة الأمر (Imperativ).",
+            dialogue: [
+              { speaker: "Tourist", de: "Entschuldigen Sie bitte, wie komme ich zum Museum?", ar: "عفواً من فضلك، كيف أصل إلى المتحف؟" },
+              { speaker: "Passant", de: "Gehen Sie hier geradeaus bis zur Kreuzung. Dann gehen Sie nach links.", ar: "اذهب هنا مباشرة للأمام حتى التقاطع. ثم انعطف يساراً." },
+              { speaker: "Tourist", de: "Ist es weit zu Fuß oder soll ich den Bus nehmen?", ar: "هل المسافة بعيدة سيراً على الأقدام أم آخذ الحافلة؟" },
+              { speaker: "Passant", de: "Nehmen Sie am besten die U-Bahn Linie 2. Das dauert nur fünf Minuten.", ar: "خذ مترو الأنفاق الخط 2 أفضل. يستغرق ذلك خمس دقائق فقط." }
+            ],
+            keyWords: [
+              { de: "der Bus / der Zug / die U-Bahn / das Fahrrad", ar: "الحافلة / القطار / المترو / الدراجة" },
+              { de: "geradeaus / links / rechts", ar: "مباشرة للأمام / يساراً / يميناً" },
+              { de: "die Haltestelle / der Bahnhof / der Flughafen", ar: "موقف الحافلات / محطة القطار / المطار" },
+              { de: "zu Fuß gehen / mit dem Auto fahren", ar: "يذهب مشياً / يذهب بالسيارة" }
+            ],
+            grammarTip: "صيغة الأمر الاحترامية (Imperativ mit Sie): نضع الفعل أولاً متبوعاً بـ Sie: Gehen Sie geradeaus! (اذهب مباشرة!)."
+          },
+          {
+            id: "a1-u8", num: 8, icon: "fa-heart-pulse",
+            title: "الصحة وجسم الإنسان (Gesundheit & Körper)",
+            summary: "أعضاء الجسم، التعبير عن الألم عند الطبيب، والنصائح الصحية.",
+            dialogue: [
+              { speaker: "Ärztin", de: "Guten Tag! Was fehlt Ihnen denn?", ar: "نهارك سعيد! مما تشتكي؟" },
+              { speaker: "Patient", de: "Guten Tag, Frau Doktor. Ich habe Fieber und starke Halsschmerzen.", ar: "نهارك سعيد دكتورة. لدي حمى وألم شديد في الحلق." },
+              { speaker: "Ärztin", de: "Seit wann haben Sie diese Beschwerden?", ar: "منذ متى لديك هذه الأعراض؟" },
+              { speaker: "Patient", de: "Seit zwei Tagen. Ich kann auch nicht gut schlafen.", ar: "منذ يومين. ولا أستطيع النوم جيداً أيضاً." },
+              { speaker: "Ärztin", de: "Ich verschreibe Ihnen ein Medikament. Bleiben Sie drei Tage im Bett!", ar: "سأصف لك دواءً. ابقَ في السرير لمدة ثلاثة أيام!" }
+            ],
+            keyWords: [
+              { de: "der Kopf / der Bauch / der Hals / der Rücken", ar: "الرأس / البطن / الحلق / الظهر" },
+              { de: "das Fieber / die Erkältung / der Husten", ar: "الحمى / نزلة البرد / السعال" },
+              { de: "die Apotheke / das Krankenhaus", ar: "الصيدلية / المستشفى" },
+              { de: "Gute Besserung!", ar: "أتمنى لك الشفاء العاجل!" }
+            ],
+            grammarTip: "الفعل الناقص (sollen) يُستخدم لإعطاء النصائح الطبية: Sie sollen viel Wasser trinken (ينبغي عليك شرب الكثير من الماء)."
+          }
+        ],
+        vocabulary: [
+          // Verbs
+          { de: "sein", article: "", plural: "war / ist gewesen", ar: "يكون", cat: "verbs", exDe: "Ich bin sehr glücklich in meinem neuen Kurs.", exAr: "أنا سعيد جداً في دورتي الجديدة." },
+          { de: "haben", article: "", plural: "hatte / hat gehabt", ar: "يملك / لديه", cat: "verbs", exDe: "Wir haben morgen keine Schule.", exAr: "ليس لدينا مدرسة غداً." },
+          { de: "lernen", article: "", plural: "lernte / hat gelernt", ar: "يتعلم", cat: "verbs", exDe: "Sie lernt jeden Abend neue Vokabeln.", exAr: "هي تتعلم كل مساء مفردات جديدة." },
+          { de: "arbeiten", article: "", plural: "arbeitete / hat gearbeitet", ar: "يعمل", cat: "verbs", exDe: "Mein Onkel arbeitet bei einer großen Firma.", exAr: "عمي يعمل في شركة كبيرة." },
+          { de: "einkaufen", article: "", plural: "kaufte ein / hat eingekauft", ar: "يتسوق", cat: "verbs", exDe: "Am Samstag kaufen wir für die ganze Woche ein.", exAr: "يوم السبت نتسوق للأسبوع بأكمله." },
+          { de: "verstehen", article: "", plural: "verstand / hat verstanden", ar: "يفهم", cat: "verbs", exDe: "Können Sie das bitte wiederholen? Ich verstehe nicht.", exAr: "هل يمكنك تكرار ذلك من فضلك؟ أنا لا أفهم." },
+          // Nouns
+          { de: "Tisch", article: "der", plural: "die Tische", ar: "الطاولة", cat: "nouns", exDe: "Das Buch liegt auf dem Tisch.", exAr: "الكتاب موضوع على الطاولة." },
+          { de: "Wohnung", article: "die", plural: "die Wohnungen", ar: "الشقة", cat: "nouns", exDe: "Unsere Wohnung liegt im dritten Stock.", exAr: "تقع شقتنا في الطابق الثالث." },
+          { de: "Buch", article: "das", plural: "die Bücher", ar: "الكتاب", cat: "nouns", exDe: "Ich lese gerade ein spannendes Buch.", exAr: "أقرأ حالياً كتاباً مشوقاً." },
+          { de: "Bahnhof", article: "der", plural: "die Bahnhöfe", ar: "محطة القطار", cat: "nouns", exDe: "Der Zug fährt pünktlich vom Bahnhof ab.", exAr: "ينطلق القطار في الموعد المحدد من المحطة." },
+          { de: "Sprache", article: "die", plural: "die Sprachen", ar: "اللغة", cat: "nouns", exDe: "Deutsch ist eine sehr logische Sprache.", exAr: "الألمانية لغة منطقية جداً." },
+          { de: "Krankenhaus", article: "das", plural: "die Krankenhäuser", ar: "المستشفى", cat: "nouns", exDe: "Meine Schwester arbeitet als Krankenschwester im Krankenhaus.", exAr: "تعمل أختي كممرضة في المستشفى." },
+          // Adjectives
+          { de: "freundlich ≠ unfreundlich", article: "", plural: "صِفة", ar: "ودود ≠ غير ودود", cat: "adjectives", exDe: "Die Nachbarn hier sind alle sehr freundlich.", exAr: "الجيران هنا جميعهم ودودون للغاية." },
+          { de: "teuer ≠ billig", article: "", plural: "صِفة", ar: "غالي ≠ رخيص", cat: "adjectives", exDe: "Dieses Restaurant ist gut und nicht zu teuer.", exAr: "هذا المطعم جيد وليس غالياً جداً." },
+          { de: "schnell ≠ langsam", article: "", plural: "صِفة", ar: "سريع ≠ بطيء", cat: "adjectives", exDe: "Der ICE-Zug ist extrem schnell.", exAr: "قطار ICE سريع للغاية." },
+          // Prepositions & Connectors
+          { de: "mit (+ Dativ)", article: "", plural: "حرف جر", ar: "مع / بواسطة", cat: "prepositions", exDe: "Ich fahre jeden Tag mit dem Bus zur Arbeit.", exAr: "أذهب كل يوم بالحافلة إلى العمل." },
+          { de: "für (+ Akkusativ)", article: "", plural: "حرف جر", ar: "من أجل / لـ", cat: "prepositions", exDe: "Dieses Geschenk ist für meine Mutter.", exAr: "هذه الهدية من أجل أمي." }
+        ],
+        grammar: [
+          {
+            title: "1. الضمائر الشخصية وتصريف الأفعال (Personalpronomen & Konjugation)",
+            explanation: "الضمائر الشخصية في الألمانية هي الأساس لبناء أي جملة. الفعل المنتظم يأخذ نهايات ثابتة حسب الضمير:",
+            table: {
+              headers: ["الضمير (DE)", "المعنى (AR)", "نهاية الفعل", "مثال (lernen - يتعلم)"],
+              rows: [
+                ["ich", "أنا", "-e", "ich lerne"],
+                ["du", "أنتَ / أنتِ", "-st", "du lernst"],
+                ["er / sie / es", "هو / هي / للمحايد", "-t", "er/sie/es lernt"],
+                ["wir", "نحن", "-en", "wir lernen"],
+                ["ihr", "أنتم", "-t", "ihr lernt"],
+                ["sie / Sie", "هم / حضرتك (للاحترام)", "-en", "sie/Sie lernen"]
+              ]
+            },
+            examples: [
+              { de: "Ich wohne in Frankfurt und du wohnst in Köln.", ar: "أنا أسكن في فرانكفورت وأنت تسكن في كولن." },
+              { de: "Sprechen Sie Deutsch? – Ja, wir sprechen ein bisschen Deutsch.", ar: "هل تتحدث حضرتك الألمانية؟ – نعم، نتحدث قليلاً من الألمانية." }
+            ]
+          },
+          {
+            title: "2. أدوات التعريف والتنكير والنفي (der/die/das, ein/eine, kein/keine)",
+            explanation: "في حالة الرفع (Nominativ) وحالة النصب (Akkusativ)، تتغير أداة المذكر (der) فقط عندما يقع مفعولاً به:",
+            table: {
+              headers: ["الجنس", "التعريف (الرفع)", "التعريف (النصب)", "التنكير (النصب)", "النفي (النصب)"],
+              rows: [
+                ["مذكر (Maskulin)", "der Mann", "den Mann", "einen Mann", "keinen Mann"],
+                ["مؤنث (Feminin)", "die Frau", "die Frau", "eine Frau", "keine Frau"],
+                ["محايد (Neutrum)", "das Kind", "das Kind", "ein Kind", "kein Kind"],
+                ["الجمع (Plural)", "die Kinder", "die Kinder", "— Kinder", "keine Kinder"]
+              ]
+            },
+            examples: [
+              { de: "Ich habe einen Bruder, aber ich habe keine Schwester.", ar: "لدي أخ واحد، ولكن ليس لدي أخت." },
+              { de: "Der Mann kauft den Computer.", ar: "الرجل يشتري الحاسوب." }
+            ]
+          },
+          {
+            title: "3. الأفعال الناقصة (Modalverben: können, müssen, wollen, dürfen)",
+            explanation: "الأفعال الناقصة تأتي في المركز الثاني وتُصرف مع الفاعل، بينما يذهب الفعل الأساسي إلى نهاية الجملة في المصدر (Infinitiv).",
+            examples: [
+              { de: "Ich kann heute leider nicht kommen.", ar: "لا أستطيع المجيء اليوم للأسف." },
+              { de: "Wir müssen für die Prüfung viel lernen.", ar: "يجب علينا أن ندرس كثيراً من أجل الامتحان." },
+              { de: "Darf ich hier fotografieren?", ar: "هل يُسمح لي بالتصوير هنا؟" }
+            ]
+          },
+          {
+            title: "4. الأفعال المنفصلة وصيغة الأمر (Trennbare Verben & Imperativ)",
+            explanation: "بعض الأفعال تبدأ بمقاطع مثل (an-, auf-, ein-, mit-, fern-). عند التصريف في الحاضر، ينتقل هذا المقطع إلى نهاية الجملة تماماً.",
+            examples: [
+              { de: "Der Supermarkt macht um acht Uhr auf.", ar: "يفتح السوبرماركت في الساعة الثامنة. (المصدر: aufmachen)" },
+              { de: "Kommen Sie bitte herein und nehmen Sie Platz!", ar: "تفضل بالدخول واجلس من فضلك!" }
+            ]
+          }
+        ],
+        reading: [
+          {
+            title: "1. يوم في حياة طالب في برلين (Ein Tag als Student in Berlin)",
+            badge: "A1 - نص 1",
+            paragraphs: [
+              { de: "Mein Name ist Youssef und ich studiere Informatik an der Technischen Universität in Berlin. Ich wohne in einem kleinen Studentenwohnheim.", ar: "اسمي يوسف وأدرس المعلوميات في الجامعة التقنية في برلين. أسكن في سكن طلابي صغير." },
+              { de: "Jeden Morgen klingelt mein Wecker um halb sieben. Ich dusche schnell, trinke eine Tasse schwarzen Kaffee und esse ein Brötchen mit Marmelade.", ar: "كل صباح يرن منبهي في السادسة والنصف. أستحم بسرعة، أشرب فنجاناً من القهوة السوداء وآكل خبزاً صغيراً مع المربى." },
+              { de: "Um acht Uhr fahre ich mit der U-Bahn zur Universität. Die Vorlesungen sind sehr interessant, aber manchmal auch ziemlich schwierig.", ar: "في الساعة الثامنة أذهب بمترو الأنفاق إلى الجامعة. المحاضرات مثيرة للاهتمام جداً، ولكنها أحياناً صعبة نوعاً ما." },
+              { de: "Am Nachmittag lerne ich mit meinen Kommilitonen in der Bibliothek. Am Abend koche ich etwas Gesundes und rufe meine Familie an.", ar: "بعد الظهر أدرس مع زملائي في المكتبة. وفي المساء أطبخ شيئاً صحياً وأتصل بعائلتي." }
+            ],
+            difficultWords: [
+              { de: "das Studentenwohnheim", ar: "السكن الطلابي" },
+              { de: "die Vorlesung", ar: "المحاضرة الجامعية" },
+              { de: "der Kommilitone", ar: "الزميل في الجامعة" }
+            ],
+            question: {
+              q: "كيف يذهب يوسف إلى الجامعة؟",
+              options: ["بالحافلة (mit dem Bus)", "بمترو الأنفاق (mit der U-Bahn)", "سيراً على الأقدام (zu Fuß)"],
+              correct: 1
+            }
+          },
+          {
+            title: "2. التسوق في السوق الأسبوعي (Einkaufen auf dem Wochenmarkt)",
+            badge: "A1 - نص 2",
+            paragraphs: [
+              { de: "Jeden Samstagvormittag geht Frau Weber auf den Wochenmarkt im Stadtzentrum. Dort gibt es viele Stände mit frischem Obst und Gemüse.", ar: "كل صباح سبت تذهب السيدة فيبر إلى السوق الأسبوعي في وسط المدينة. هناك توجد أكشاك كثيرة تبيع الفواكه والخضروات الطازجة." },
+              { de: "Sie kauft zwei Kilo Kartoffeln, rote Tomaten, grüne Äpfel und einen Bund Petersilie. Die Verkäufer sind immer sehr freundlich.", ar: "تشتري كيلوغرامين من البطاطس، طماطم حمراء، تفاحاً أخضر، وحزمة بقدونس. البائعون دائماً ودودون جداً." },
+              { de: "Danach geht sie noch zum Bäcker und kauft ein frisches Vollkornbrot. Zu Hause kocht sie eine leckere Gemüsesuppe für ihre Familie.", ar: "بعد ذلك تذهب إلى المخبز وتشتري خبز الحبوب الكاملة الطازج. في المنزل تطبخ حساء خضار لذيذاً لعائلتها." }
+            ],
+            difficultWords: [
+              { de: "der Wochenmarkt", ar: "السوق الأسبوعي" },
+              { de: "das Vollkornbrot", ar: "خبز الحبوب الكاملة" }
+            ],
+            question: {
+              q: "متى تذهب السيدة فيبر إلى السوق الأسبوعي؟",
+              options: ["يوم الأحد مساءً", "صباح كل يوم سبت", "يوم الإثنين صباحاً"],
+              correct: 1
+            }
+          },
+          {
+            title: "3. عطلة نهاية الأسبوع في الطبيعة (Ein Wochenende in der Natur)",
+            badge: "A1 - نص 3",
+            paragraphs: [
+              { de: "Am Wochenende scheint die Sonne und es ist zwanzig Grad warm. Familie Becker macht einen Ausflug an den See.", ar: "في عطلة نهاية الأسبوع تشرق الشمس وتبلغ درجة الحرارة عشرين درجة. تقوم عائلة بيكر برحلة إلى البحيرة." },
+              { de: "Die Kinder schwimmen im Wasser und spielen Ball am Ufer. Die Eltern sitzen unter einem großen Baum und lesen Bücher.", ar: "الأطفال يسبحون في الماء ويلعبون بالكرة على الشاطئ. الوالدان يجلسان تحت شجرة كبيرة ويقرآن الكتب." },
+              { de: "Am Abend machen sie ein kleines Picknick und fahren zufrieden nach Hause zurück.", ar: "في المساء يقومون بنزهة صغيرة ويعودون إلى المنزل سعداء وراضين." }
+            ],
+            difficultWords: [
+              { de: "der Ausflug", ar: "الرحلة القصيرة / النزهة" },
+              { de: "das Ufer", ar: "الشاطئ / الضفة" }
+            ],
+            question: {
+              q: "ماذا يفعل الأطفال عند البحيرة؟",
+              options: ["يقرؤون الكتب", "يسبحون ويلعبون بالكرة", "يطبخون الطعام"],
+              correct: 1
+            }
+          },
+          {
+            title: "4. رسالة بريد إلكتروني إلى صديق (Eine E-Mail an einen Freund)",
+            badge: "A1 - نص 4",
+            paragraphs: [
+              { de: "Lieber Markus, viele Grüße aus München! Ich bin jetzt seit zwei Wochen hier und besuche einen Intensivkurs.", ar: "عزيزي ماركوس، تحياتي الحارة من ميونخ! أنا هنا منذ أسبوعين الآن وأحضر دورة مكثفة." },
+              { de: "Meine Lehrerin heißt Frau Schneider. Sie erklärt die Grammatik sehr gut. In meiner Klasse sind Studenten aus vielen Ländern.", ar: "معلمتي اسمها السيدة شنايدر. إنها تشرح القواعد بشكل ممتاز. في صفي يوجد طلاب من بلدان عديدة." },
+              { de: "Hast du am nächsten Samstag Zeit? Ich möchte dich gerne einladen. Schreib mir bald!", ar: "هل لديك وقت يوم السبت القادم؟ أود دعوتك بكل سرور. اكتب لي قريباً!" }
+            ],
+            difficultWords: [
+              { de: "der Intensivkurs", ar: "الدورة المكثفة" },
+              { de: "einladen", ar: "يدعو" }
+            ],
+            question: {
+              q: "منذ متى والمرسل موجود في ميونخ؟",
+              options: ["منذ شهرين", "منذ أسبوعين", "منذ يومين"],
+              correct: 1
+            }
+          }
+        ],
+        exercises: [
+          { type: "choice", question: "اختر أداة التعريف الصحيحة: ___ Wohnung ist sehr groß.", audioText: "Die Wohnung ist sehr groß.", options: ["Der", "Die", "Das", "Den"], correct: 1, explanation: "كلمة Wohnung (شقة) اسم مؤنث (كل الأسماء المنتهية بـ -ung مؤنثة)، فتأخذ Die." },
+          { type: "choice", question: "أكمل الجملة بحالة النصب (Akkusativ): Ich kaufe ___ Tisch.", audioText: "Ich kaufe einen Tisch.", options: ["ein", "eine", "einen", "einer"], correct: 2, explanation: "كلمة Tisch مذكرة (der Tisch)، وبعد الفعل kaufen تأتي في حالة النصب فتصبح einen Tisch." },
+          { type: "listening", question: "استمع للجملة الصوتية واختر المعنى الصحيح:", audioText: "Der Kurs fängt um neun Uhr an.", options: ["ينتهي الكورس في الساعة التاسعة", "يبدأ الكورس في الساعة التاسعة", "الكورس يوم السبت القادم", "أين يقع معهد اللغة؟"], correct: 1, explanation: "الفعل المنفصل anfangen يعني 'يبدأ': يبدأ الكورس في الساعة التاسعة." },
+          { type: "choice", question: "كيف نُصرّف الفعل (sprechen) مع الضمير (du)؟", audioText: "Sprichst du gut Deutsch?", options: ["sprechst", "sprichst", "sprecht", "spreche"], correct: 1, explanation: "الفعل sprechen من الأفعال القوية التي يتغير فيها حرف e إلى i مع du و er/sie/es ليصبح sprichst." },
+          { type: "choice", question: "اختر أداة النفي الصحيحة: Ich trinke ___ Kaffee.", audioText: "Ich trinke keinen Kaffee.", options: ["kein", "keine", "keinen", "nicht"], correct: 2, explanation: "كلمة Kaffee مذكرة (der Kaffee)، وعند نفي اسم مذكر في حالة النصب نستخدم keinen." },
+          { type: "listening", question: "استمع جيداً واختر الجملة التي سمعتها:", audioText: "Ich hätte gerne ein Kilo Äpfel.", options: ["Ich möchte zwei Kilo Bananen.", "Ich hätte gerne ein Kilo Äpfel.", "Wie viel kostet ein Kilo Äpfel?", "Die Äpfel sind sehr frisch."], correct: 1, explanation: "الجملة المنطوقة هي: Ich hätte gerne ein Kilo Äpfel (أود كيلو من التفاح)." }
+        ]
+      },
+
+      A2: {
+        title: "المستوى الأساسي الثاني - الحياة اليومية والماضي (A2)",
+        description: "8 وحدات متقدمة تغطي السفر، العمل والسيرة الذاتية، التكنولوجيا، الهوايات، الثقافة، الإدارات، العلاقات، والبيئة.",
+        lessons: [
+          {
+            id: "a2-u1", num: 1, icon: "fa-plane-departure",
+            title: "السفر والعطلات والفنادق (Reisen, Urlaub & Hotel)",
+            summary: "حجز غرفة في فندق، التحدث عن الرحلات السابقة في زمن الماضي (Perfekt)، والتعامل في المطار.",
+            dialogue: [
+              { speaker: "Rezeptionist", de: "Willkommen im Hotel Rheinblick! Haben Sie eine Reservierung?", ar: "مرحباً بكم في فندق راينبليك! هل لديكم حجز؟" },
+              { speaker: "Gast", de: "Ja, auf den Namen Alami. Ich habe ein Einzelzimmer für drei Nächte gebucht.", ar: "نعم، باسم العلمي. لقد حجزت غرفة مفردة لثلاث ليالٍ." },
+              { speaker: "Rezeptionist", de: "Stimmt genau. Das Frühstück ist von sieben bis zehn Uhr im Erdgeschoss.", ar: "صحيح تماماً. الإفطار من السابعة حتى العاشرة في الطابق الأرضي." },
+              { speaker: "Gast", de: "Vielen Dank! Gibt es hier auch kostenloses WLAN?", ar: "شكراً جزيلاً! هل يوجد هنا أيضاً إنترنت لاسلكي مجاني؟" }
+            ],
+            keyWords: [
+              { de: "die Reservierung / buchen", ar: "الحجز / يحجز" },
+              { de: "das Einzelzimmer / das Doppelzimmer", ar: "غرفة مفردة / غرفة مزدوجة" },
+              { de: "die Halbpension / die Vollpension", ar: "إقامة نصف كاملة / إقامة كاملة" },
+              { de: "der Koffer / das Gepäck", ar: "حقيبة السفر / الأمتعة" }
+            ],
+            grammarTip: "في زمن الماضي (Perfekt): نستخدم haben مع معظم الأفعال (Ich habe gebucht)، ونستخدم sein مع أفعال الحركة والانتقال (Ich bin geflogen)."
+          },
+          {
+            id: "a2-u2", num: 2, icon: "fa-briefcase",
+            title: "العمل والدراسة والسيرة الذاتية (Arbeit, Studium & Lebenslauf)",
+            summary: "وصف المؤهلات الدراسية، الخبرة المهنية، وأيام العمل في الشركة.",
+            dialogue: [
+              { speaker: "Personalchef", de: "Erzählen Sie bitte etwas über Ihre Ausbildung, Herr Mansour.", ar: "حدثني قليلاً عن تعليمك وتدريبك من فضلك، سيد منصور." },
+              { speaker: "Mansour", de: "Ich habe Wirtschaft studiert und danach zwei Jahre bei einer Bank gearbeitet.", ar: "درست الاقتصاد وبعد ذلك عملت لمدة عامين في بنك." },
+              { speaker: "Personalchef", de: "Welche Fremdsprachen beherrschen Sie?", ar: "ما هي اللغات الأجنبية التي تتقنها؟" },
+              { speaker: "Mansour", de: "Ich spreche fließend Arabisch, Englisch und gut Deutsch.", ar: "أتحدث بطلاقة العربية والإنجليزية والألمانية بشكل جيد." }
+            ],
+            keyWords: [
+              { de: "die Ausbildung / das Studium", ar: "التدريب المهني / الدراسة الجامعية" },
+              { de: "der Lebenslauf / das Zeugnis", ar: "السيرة الذاتية / الشهادة" },
+              { de: "der Kollege / die Kollegin", ar: "الزميل / الزميلة في العمل" },
+              { de: "Vollzeit ≠ Teilzeit arbeiten", ar: "يعمل بدوام كامل ≠ بدوام جزئي" }
+            ],
+            grammarTip: "حرف الجر (bei + Dativ) يُستخدم للإشارة إلى جهة العمل: Ich arbeite bei Siemens / bei einer Bank."
+          },
+          {
+            id: "a2-u3", num: 3, icon: "fa-laptop-code",
+            title: "التكنولوجيا ووسائل التواصل (Technik & Kommunikation)",
+            summary: "استخدام الهاتف الذكي والإنترنت، إرسال الرسائل، وحل المشاكل التقنية البسيطة.",
+            dialogue: [
+              { speaker: "Katrin", de: "Kannst du mir bitte die Fotos von gestern per E-Mail schicken?", ar: "هل يمكنك إرسال صور الأمس لي عبر البريد الإلكتروني من فضلك؟" },
+              { speaker: "Sami", de: "Klar! Aber mein Internet ist heute sehr langsam. Ich lade sie gleich hoch.", ar: "بالتأكيد! لكن الإنترنت لدي بطيء جداً اليوم. سأقوم برفعها حالاً." },
+              { speaker: "Katrin", de: "Kein Problem. Wenn du willst, kannst du sie mir auch über den Messenger senden.", ar: "لا مشكلة. إذا أردت، يمكنك إرسالها لي أيضاً عبر تطبيق المراسلة." }
+            ],
+            keyWords: [
+              { de: "das Smartphone / der Laptop / der Bildschirm", ar: "الهاتف الذكي / الحاسوب المحمول / الشاشة" },
+              { de: "herunterladen ≠ hochladen", ar: "يُحمّل (ينزل) ≠ يرفع ملفاً" },
+              { de: "das Passwort / die Datei", ar: "كلمة المرور / الملف" },
+              { de: "eine Nachricht schicken", ar: "يرسل رسالة" }
+            ],
+            grammarTip: "الجملة الشرطية بـ (wenn): تضع الفعل المُصرّف في نهاية الجملة الجانبية: Wenn du Zeit hast, ruf mich an."
+          },
+          {
+            id: "a2-u4", num: 4, icon: "fa-person-running",
+            title: "الرياضة والهوايات والصحة (Sport, Hobbys & Fitness)",
+            summary: "التحدث عن وقت الفراغ، ممارسة الرياضة، واستخدام صيغ المقارنة والتفضيل.",
+            dialogue: [
+              { speaker: "Paul", de: "Was machst du am liebsten in deiner Freizeit, Leila?", ar: "ما الذي تحبين فعله أكثر في وقت فراغك يا ليلى؟" },
+              { speaker: "Leila", de: "Ich gehe dreimal pro Woche joggen. Laufen ist gesünder als den ganzen Tag zu sitzen.", ar: "أذهب للركض ثلاث مرات في الأسبوع. الجري أكثر صحة من الجلوس طوال اليوم." },
+              { speaker: "Paul", de: "Da hast du recht! Ich spiele lieber Fußball mit meinen Freunden.", ar: "معك حق في ذلك! أنا أفضل لعب كرة القدم مع أصدقائي." }
+            ],
+            keyWords: [
+              { de: "joggen / schwimmen / wandern", ar: "يركض / يسبح / يتنزه سيراً في الطبيعة" },
+              { de: "das Fitnessstudio / der Verein", ar: "النادي الرياضي / الجمعية أو النادي" },
+              { de: "gesund ≠ ungesund", ar: "صحي ≠ غير صحي" },
+              { de: "sich entspannen", ar: "يسترخي" }
+            ],
+            grammarTip: "للمقارنة نضيف (-er) للصفة متبوعة بـ (als): schneller als (أسرع من)، وللتساوي نستخدم (so ... wie)."
+          },
+          {
+            id: "a2-u5", num: 5, icon: "fa-cake-candles",
+            title: "الاحتفالات والثقافة الألمانية (Feste & Kultur)",
+            summary: "تهنئة الأصدقاء في المناسبات، الأعياد، وتقديم الهدايا باستخدام حالة الجر (Dativ).",
+            dialogue: [
+              { speaker: "Hana", de: "Herzlichen Glückwunsch zum Geburtstag, Lukas! Ich habe ein Geschenk für dich.", ar: "تهانينا القلبية بعيد ميلادك يا لوكاس! لدي هدية لك." },
+              { speaker: "Lukas", de: "Vielen Dank, Hana! Das ist aber nett von dir. Komm rein, die Party hat schon begonnen!", ar: "شكراً جزيلاً يا هنا! هذا لطف كبير منك. تفضلي بالدخول، الحفلة قد بدأت بالفعل!" },
+              { speaker: "Hana", de: "Ich wünsche dir viel Gesundheit und Erfolg im neuen Lebensjahr!", ar: "أتمنى لك موفور الصحة والنجاح في عامك الجديد!" }
+            ],
+            keyWords: [
+              { de: "Herzlichen Glückwunsch!", ar: "تهانينا القلبية!" },
+              { de: "die Einladung / feiern", ar: "الدعوة / يحتفل" },
+              { de: "das Geschenk / die Überraschung", ar: "الهدية / المفاجأة" },
+              { de: "Viel Erfolg! / Viel Glück!", ar: "بالتوفيق! / حظاً سعيداً!" }
+            ],
+            grammarTip: "بعض الأفعال تأخذ مفعولين: شخص في حالة (Dativ) وشيء في حالة (Akkusativ): Ich schenke meinem Freund (Dativ) ein Buch (Akkusativ)."
+          },
+          {
+            id: "a2-u6", num: 6, icon: "fa-building-columns",
+            title: "البنوك والبريد والإدارات (Bank, Post & Behörden)",
+            summary: "فتح حساب بنكي، إرسال الطرود، والتعامل مع الاستمارات والمواعيد الرسمية.",
+            dialogue: [
+              { speaker: "Kunde", de: "Guten Tag, ich möchte gerne ein Girokonto eröffnen. Was brauche ich dafür?", ar: "نهارك سعيد، أود فتح حساب جارٍ. ماذا أحتاج لذلك؟" },
+              { speaker: "Beraterin", de: "Wir brauchen Ihren Reisepass und Ihre Meldebescheinigung.", ar: "نحتاج إلى جواز سفرك وشهادة تسجيل السكن الخاصة بك." },
+              { speaker: "Kunde", de: "Hier sind die Dokumente. Wann bekomme ich meine Bankkarte?", ar: "ها هي المستندات. متى سأحصل على بطاقتي البنكية؟" },
+              { speaker: "Beraterin", de: "Die Karte schicken wir Ihnen in etwa einer Woche per Post zu.", ar: "سنرسل لك البطاقة عبر البريد في غضون أسبوع تقريباً." }
+            ],
+            keyWords: [
+              { de: "das Konto eröffnen / überweisen", ar: "يفتح حساباً / يحول مالاً" },
+              { de: "das Formular ausfüllen / unterschreiben", ar: "يملأ الاستمارة / يوقّع" },
+              { de: "der Reisepass / der Ausweis", ar: "جواز السفر / بطاقة الهوية" },
+              { de: "das Paket / die Briefmarke", ar: "الطرد البريدي / طابع البريد" }
+            ],
+            grammarTip: "بعد حروف الجر التي تأخذ Dativ دائماً (aus, bei, mit, nach, seit, von, zu) يتحول der/das إلى dem و die إلى der."
+          },
+          {
+            id: "a2-u7", num: 7, icon: "fa-face-smile-beam",
+            title: "العلاقات الاجتماعية والمشاعر (Beziehungen & Gefühle)",
+            summary: "التعبير عن الفرح، الغضب، الدهشة، واستخدام الأفعال الانعكاسية (Reflexive Verben).",
+            dialogue: [
+              { speaker: "Timo", de: "Warum freust du dich heute so sehr, Nadia?", ar: "لماذا أنتِ سعيدة جداً اليوم يا نادية؟" },
+              { speaker: "Nadia", de: "Ich habe meine A2-Prüfung bestanden! Darüber bin ich natürlich überglücklich.", ar: "لقد نجحت في امتحان A2! أنا سعيدة للغاية بذلك بالطبع." },
+              { speaker: "Timo", de: "Super! Ärgere dich nicht mehr über die schwierige Grammatik – du hast es geschafft!", ar: "رائع! لا تنزعجي بعد الآن من القواعد الصعبة – لقد أنجزتِ الأمر!" }
+            ],
+            keyWords: [
+              { de: "sich freuen über / auf", ar: "يفرح بـ / يتطلع بشوق إلى" },
+              { de: "sich ärgern über", ar: "ينزعج أو يغضب من" },
+              { de: "sich interessieren für", ar: "يهتم بـ" },
+              { de: "glücklich ≠ traurig / nervös ≠ ruhig", ar: "سعيد ≠ حزين / متوتر ≠ هادئ" }
+            ],
+            grammarTip: "الأفعال الانعكاسية تحتاج إلى ضمير انعكاسي (mich, dich, sich, uns, euch, sich): Ich freue mich (أنا أفرح)."
+          },
+          {
+            id: "a2-u8", num: 8, icon: "fa-seedling",
+            title: "البيئة والطبيعة (Umwelt & Natur)",
+            summary: "حماية البيئة، فرز النفايات في ألمانيا، واستخدام الجمل السببية بـ (weil).",
+            dialogue: [
+              { speaker: "Clara", de: "Warum fährst du jetzt mit dem Fahrrad zur Arbeit?", ar: "لماذا تذهب الآن بالدراجة إلى العمل؟" },
+              { speaker: "Amir", de: "Weil es besser für die Umwelt ist und ich dadurch auch Geld spare.", ar: "لأن ذلك أفضل للبيئة ولأنني أوفر المال بذلك أيضاً." },
+              { speaker: "Clara", de: "Das stimmt. Bei uns zu Hause trennen wir auch den Müll sehr genau.", ar: "هذا صحيح. في منزلنا نفرز النفايات بدقة شديدة أيضاً." }
+            ],
+            keyWords: [
+              { de: "die Umwelt schützen", ar: "يحمي البيئة" },
+              { de: "den Müll trennen", ar: "يفرز النفايات" },
+              { de: "Wasser und Strom sparen", ar: "يوفر الماء والكهرباء" },
+              { de: "der Wald / der Fluss / die Luft", ar: "الغابة / النهر / الهواء" }
+            ],
+            grammarTip: "أداة الربط (weil) تعني 'لأن' وتدفع الفعل المُصرّف إلى نهاية الجملة: Ich spare Strom, weil ich die Umwelt schützen will."
+          }
+        ],
+        vocabulary: [
+          { de: "buchen", article: "", plural: "buchte / hat gebucht", ar: "يحجز", cat: "verbs", exDe: "Wir haben unseren Flug schon im Januar gebucht.", exAr: "لقد حجزنا رحلتنا الجوية بالفعل في يناير." },
+          { de: "sich erinnern an", article: "", plural: "erinnerte sich / hat sich erinnert", ar: "يتذكر", cat: "verbs", exDe: "Ich erinnere mich noch gut an meinen ersten Tag in Deutschland.", exAr: "ما زلت أتذكر جيداً يومي الأول في ألمانيا." },
+          { de: "unterschreiben", article: "", plural: "unterschrieb / hat unterschrieben", ar: "يوقّع", cat: "verbs", exDe: "Bitte unterschreiben Sie den Vertrag unten links.", exAr: "يرجى توقيع العقد في الأسفل على اليسار." },
+          { de: "Erfahrung", article: "die", plural: "die Erfahrungen", ar: "الخبرة / التجربة", cat: "nouns", exDe: "Im Ausland sammelt man wertvolle Erfahrungen.", exAr: "في الخارج يكتسب المرء خبرات قيمة." },
+          { de: "Ausflug", article: "der", plural: "die Ausflüge", ar: "الرحلة / النزهة", cat: "nouns", exDe: "Am Sonntag machen wir einen Ausflug in die Berge.", exAr: "يوم الأحد سنقوم برحلة إلى الجبال." },
+          { de: "Gepäck", article: "das", plural: "مفرد فقط", ar: "الأمتعة / الحقائب", cat: "nouns", exDe: "Wo kann ich mein Gepäck aufgeben?", exAr: "أين يمكنني تسليم أمتعتي؟" },
+          { de: "Umwelt", article: "die", plural: "مفرد فقط", ar: "البيئة", cat: "nouns", exDe: "Wir müssen alle zusammen unsere Umwelt schützen.", exAr: "يجب علينا جميعاً معاً حماية بيئتنا." },
+          { de: "pünktlich ≠ verspätet", article: "", plural: "صِفة", ar: "منضبط في الموعد ≠ متأخر", cat: "adjectives", exDe: "In Deutschland ist es sehr wichtig, pünktlich zu sein.", exAr: "في ألمانيا من المهم جداً أن تكون منضبطاً في المواعيد." },
+          { de: "zufrieden ≠ unzufrieden", article: "", plural: "صِفة", ar: "راضٍ ≠ غير راضٍ", cat: "adjectives", exDe: "Der Chef war mit unserer Arbeit sehr zufrieden.", exAr: "كان المدير راضياً جداً عن عملنا." },
+          { de: "zwischen (+ Dativ/Akk)", article: "", plural: "حرف جر متغير", ar: "بين", cat: "prepositions", exDe: "Der Stuhl steht zwischen dem Tisch und dem Schrank.", exAr: "الكرسي موضوع بين الطاولة والخزانة." }
+        ],
+        grammar: [
+          {
+            title: "1. الزمن الماضي التام (Das Perfekt: haben vs. sein)",
+            explanation: "نستخدم Perfekt للتعبير عن الماضي في المحادثة اليومية. يوضع الفعل المساعد (haben أو sein) في المركز الثاني، والتصريف الثالث (Partizip II) في نهاية الجملة.",
+            table: {
+              headers: ["نوع الفعل", "الفعل المساعد", "مثال في الحاضر", "مثال في الماضي (Perfekt)"],
+              rows: [
+                ["أفعال عادية (بدون حركة)", "haben", "Ich lerne Deutsch.", "Ich habe Deutsch gelernt."],
+                ["أفعال حركة وانتقال", "sein", "Wir fahren nach Berlin.", "Wir sind nach Berlin gefahren."],
+                ["أفعال تغير الحالة", "sein", "Er steht früh auf.", "Er ist früh aufgestanden."]
+              ]
+            },
+            examples: [
+              { de: "Gestern habe ich meine Freunde getroffen und wir haben Pizza gegessen.", ar: "بالأمس التقيت بأصدقائي وأكلنا البيتزا." },
+              { de: "Letztes Jahr sind wir nach Österreich gereist.", ar: "في العام الماضي سافرنا إلى النمسا." }
+            ]
+          },
+          {
+            title: "2. حالة الجر (Dativ) وحروف الجر المتغيرة (Wechselpräpositionen)",
+            explanation: "حروف الجر (in, an, auf, neben, zwischen, über, unter, vor, hinter) تأخذ Dativ عند السؤال بـ Wo? (أين - سكون)، وتأخذ Akkusativ عند السؤال بـ Wohin? (إلى أين - حركة).",
+            examples: [
+              { de: "Wo? → Das Bild hängt an der Wand. (Dativ)", ar: "أين؟ → الصورة معلقة على الحائط. (سكون)" },
+              { de: "Wohin? → Ich hänge das Bild an die Wand. (Akkusativ)", ar: "إلى أين؟ → أنا أعلق الصورة على الحائط. (حركة)" }
+            ]
+          },
+          {
+            title: "3. المقارنة والتفضيل (Komparativ & Superlativ)",
+            explanation: "للمقارنة نضيف (-er) للصفة، وللتفضيل نستخدم (am + الصفة + -sten). بعض الصفات القصيرة تأخذ Umlaut (ä, ö, ü).",
+            table: {
+              headers: ["الصفة الأساسية", "المقارنة (Komparativ)", "التفضيل (Superlativ)"],
+              rows: [
+                ["schnell (سريع)", "schneller", "am schnellsten"],
+                ["groß (كبير)", "größer", "am größten"],
+                ["gut (جيد - شاذ)", "besser", "am besten"],
+                ["viel (كثير - شاذ)", "mehr", "am meisten"]
+              ]
+            },
+            examples: [
+              { de: "Der Zug ist schneller als der Bus, aber das Flugzeug ist am schnellsten.", ar: "القطار أسرع من الحافلة، ولكن الطائرة هي الأسرع." }
+            ]
+          },
+          {
+            title: "4. الجمل الجانبية الأساسية (Nebensätze mit weil, dass, wenn)",
+            explanation: "عند استخدام هذه الأدوات، ينتقل الفعل المُصرّف إلى نهاية الجملة الجانبية مباشرة بعد الفاصلة.",
+            examples: [
+              { de: "Ich weiß, dass Deutsch viel Übung braucht.", ar: "أعلم أن اللغة الألمانية تحتاج إلى الكثير من التدريب." },
+              { de: "Wenn es morgen regnet, bleiben wir zu Hause.", ar: "إذا أمطرت غداً، فسنبقى في المنزل." }
+            ]
+          }
+        ],
+        reading: [
+          {
+            title: "1. العمل والتوازن مع الحياة الشخصية (Work-Life-Balance in Deutschland)",
+            badge: "A2 - نص 1",
+            paragraphs: [
+              { de: "Für viele Menschen in Deutschland ist eine gute Balance zwischen Arbeit und Freizeit sehr wichtig. Eine normale Arbeitswoche dauert meistens 38 bis 40 Stunden.", ar: "بالنسبة للكثير من الناس في ألمانيا، يُعد التوازن الجيد بين العمل ووقت الفراغ مهماً جداً. يستمر أسبوع العمل العادي غالباً من 38 إلى 40 ساعة." },
+              { de: "Nach Feierabend treffen sich viele Kollegen zum Sport, gehen ins Kino oder verbringen Zeit mit ihren Familien. Am Sonntag sind fast alle Geschäfte geschlossen, weil der Sonntag ein Ruhetag ist.", ar: "بعد انتهاء العمل يلتقي العديد من الزملاء لممارسة الرياضة، أو يذهبون إلى السينما، أو يقضون الوقت مع عائلاتهم. يوم الأحد تكون جميع المتاجر تقريباً مغلقة، لأن الأحد هو يوم راحة." },
+              { de: "Außerdem haben Arbeitnehmer in Deutschland mindestens 24 bis 30 Tage bezahlten Urlaub im Jahr, den viele für Reisen ins Ausland nutzen.", ar: "بالإضافة إلى ذلك، يحصل الموظفون في ألمانيا على 24 إلى 30 يوماً على الأقل من الإجازة مدفوعة الأجر سنوياً، والتي يستغلها الكثيرون للسفر إلى الخارج." }
+            ],
+            difficultWords: [
+              { de: "der Feierabend", ar: "نهاية وقت العمل اليومي" },
+              { de: "der Arbeitnehmer", ar: "الموظف / العامل" },
+              { de: "bezahlter Urlaub", ar: "إجازة مدفوعة الأجر" }
+            ],
+            question: {
+              q: "لماذا تكون المتاجر مغلقة يوم الأحد في ألمانيا؟",
+              options: ["لأن الموظفين في إجازة سنوية", "لأن يوم الأحد هو يوم راحة", "لأن المتاجر تفتح ليلاً فقط"],
+              correct: 1
+            }
+          },
+          {
+            title: "2. التسوق عبر الإنترنت أم في المتجر؟ (Online-Shopping oder Geschäft?)",
+            badge: "A2 - نص 2",
+            paragraphs: [
+              { de: "Immer mehr Menschen bestellen Kleidung, Bücher und Elektronik bequem von zu Hause aus im Internet. Der größte Vorteil ist, dass man rund um die Uhr einkaufen und Preise leicht vergleichen kann.", ar: "المزيد والمزيد من الناس يطلبون الملابس والكتب والإلكترونيات بكل راحة من المنزل عبر الإنترنت. الميزة الكبرى هي أنه يمكن التسوق على مدار الساعة ومقارنة الأسعار بسهولة." },
+              { de: "Trotzdem gehen viele Kunden noch gerne in die Innenstadt. Im Geschäft kann man die Kleidung sofort anprobieren und bekommt eine persönliche Beratung vom Verkäufer.", ar: "مع ذلك، لا يزال العديد من الزبائن يحبون الذهاب إلى وسط المدينة. في المتجر يمكن تجربة الملابس فوراً والحصول على استشارة شخصية من البائع." }
+            ],
+            difficultWords: [
+              { de: "rund um die Uhr", ar: "على مدار الساعة" },
+              { de: "anprobieren", ar: "يجرب الملابس (يقيسها)" }
+            ],
+            question: {
+              q: "ما هي ميزة الشراء من المتجر في وسط المدينة؟",
+              options: ["التسوق في منتصف الليل", "تجربة الملابس فوراً والحصول على استشارة", "عدم وجود بائعين"],
+              correct: 1
+            }
+          },
+          {
+            title: "3. نظام النقل العام في ألمانيا (Öffentliche Verkehrsmittel)",
+            badge: "A2 - نص 3",
+            paragraphs: [
+              { de: "In großen deutschen Städten wie Berlin, Hamburg oder München braucht man oft kein eigenes Auto. Das Netz aus U-Bahnen, S-Bahnen, Straßenbahnen und Bussen ist sehr gut ausgebaut.", ar: "في المدن الألمانية الكبرى مثل برلين أو هامبورغ أو ميونخ لا يحتاج المرء غالباً إلى سيارة خاصة. شبكة مترو الأنفاق وقطارات الضواحي والترام والحافلات متطورة جداً." },
+              { de: "Mit dem Deutschlandticket können Reisende für einen festen monatlichen Preis alle Nahverkehrszüge und Busse im ganzen Land nutzen. Das schont nicht nur den Geldbeutel, sondern auch das Klima.", ar: "بفضل تذكرة ألمانيا يمكن للمسافرين مقابل سعر شهري ثابت استخدام جميع قطارات النقل المحلي والحافلات في جميع أنحاء البلاد. هذا لا يحافظ على المحفظة فحسب، بل يحمي المناخ أيضاً." }
+            ],
+            difficultWords: [
+              { de: "der Nahverkehr", ar: "النقل المحلي القريب" },
+              { de: "den Geldbeutel schonen", ar: "يوفر المال / يحافظ على الميزانية" }
+            ],
+            question: {
+              q: "ماذا تتيح تذكرة ألمانيا (Deutschlandticket)؟",
+              options: ["السفر بالطائرة مجاناً", "استخدام وسائل النقل المحلي في كل ألمانيا بسعر شهري ثابت", "شراء سيارة كهربائية"],
+              correct: 1
+            }
+          },
+          {
+            title: "4. تجربة الانتقال إلى شقة جديدة (Der Umzug in eine neue Wohnung)",
+            badge: "A2 - نص 4",
+            paragraphs: [
+              { de: "Letzten Monat bin ich von einer kleinen Einzimmerwohnung in eine größere Dreizimmerwohnung umgezogen. Drei Freunde haben mir beim Tragen der schweren Kartons und Möbel geholfen.", ar: "في الشهر الماضي انتقلت من شقة صغيرة من غرفة واحدة إلى شقة أكبر من ثلاث غرف. ساعدني ثلاثة أصدقاء في حمل الصناديق الثقيلة والأثاث." },
+              { de: "Am Nachmittag waren alle Möbel aufgebaut. Als Dankeschön habe ich für meine Helfer Pizza bestellt und wir haben gemeinsam auf dem neuen Balkon gefeiert.", ar: "بعد الظهر تم تركيب جميع قطع الأثاث. وكعربون شكر طلبت البيتزا لمساعديّ واحتفلنا معاً على الشرفة الجديدة." }
+            ],
+            difficultWords: [
+              { de: "umziehen (ist umgezogen)", ar: "ينتقل من مسكن لآخر" },
+              { de: "aufbauen", ar: "يركّب (الأثاث)" }
+            ],
+            question: {
+              q: "كيف شكر الكاتب أصدقاءه على مساعدتهم؟",
+              options: ["أعطاهم نقوداً", "طلب لهم البيتزا واحتفلوا على الشرفة", "سافر معهم إلى برلين"],
+              correct: 1
+            }
+          }
+        ],
+        exercises: [
+          { type: "choice", question: "اختر الفعل المساعد الصحيح في Perfekt: Wir ___ gestern nach München gefahren.", audioText: "Wir sind gestern nach München gefahren.", options: ["haben", "sind", "waren", "hatten"], correct: 1, explanation: "الفعل fahren فعل حركة وانتقال من مكان لآخر، لذلك يأخذ الفعل المساعد sein." },
+          { type: "choice", question: "أكمل حالة الجر (Dativ): Ich fahre mit ___ Zug.", audioText: "Ich fahre mit dem Zug.", options: ["der", "den", "dem", "des"], correct: 2, explanation: "حرف الجر mit يأخذ دائماً Dativ، وكلمة Zug مذكرة (der) فتتحول إلى dem." },
+          { type: "listening", question: "استمع للجملة الصوتية واختر معناها:", audioText: "Laufen ist gesünder als den ganzen Tag zu sitzen.", options: ["الجلوس طوال اليوم مريح جداً", "الجري أكثر صحة من الجلوس طوال اليوم", "أحب السباحة أكثر من الجري", "النادي الرياضي مغلق اليوم"], correct: 1, explanation: "gesünder als تعني 'أكثر صحة من'." },
+          { type: "choice", question: "اختر الضمير الانعكاسي الصحيح: Ich freue ___ auf den Urlaub.", audioText: "Ich freue mich auf den Urlaub.", options: ["mir", "mich", "sich", "dich"], correct: 1, explanation: "الفعل sich freuen يأخذ الضمير الانعكاسي في حالة Akkusativ، ومع ich يصبح mich." },
+          { type: "choice", question: "أين يقع الفعل في جملة (weil)؟ Ich lerne Deutsch, weil ich in Berlin ___.", audioText: "Ich lerne Deutsch, weil ich in Berlin studieren möchte.", options: ["möchte studieren", "studieren möchte", "studiere möchte", "möchten studiere"], correct: 1, explanation: "في الجملة الجانبية مع weil، يأتي الفعل المُصرّف (möchte) في النهاية تماماً بعد المصدر (studieren)." },
+          { type: "listening", question: "استمع جيداً واختر الجملة الصحيحة:", audioText: "Bitte unterschreiben Sie den Vertrag unten links.", options: ["يرجى قراءة العقد بعناية.", "يرجى توقيع العقد في الأسفل على اليسار.", "لقد أرسلنا العقد عبر البريد.", "أين يوجد جواز سفرك؟"], correct: 1, explanation: "unterschreiben تعني 'يوقّع'." }
+        ]
+      },
+
+      B1: {
+        title: "المستوى المتوسط - الطلاقة والعمل والآراء (B1 - Mittelstufe)",
+        description: "8 وحدات متعمقة تؤهلك لاجتياز امتحان B1 والتواصل بطلاقة في العمل، الإعلام، التعليم، السياسة، الاقتصاد، الثقافة، والذكاء الاصطناعي.",
+        lessons: [
+          {
+            id: "b1-u1", num: 1, icon: "fa-user-tie",
+            title: "سوق العمل والمقابلات المهنية (Arbeitsmarkt & Vorstellungsgespräch)",
+            summary: "التعبير عن نقاط القوة والضعف، التفاوض في مقابلة العمل، واستخدام صيغة الطلب المهذب (Konjunktiv II).",
+            dialogue: [
+              { speaker: "Personalerin", de: "Warum haben Sie sich gerade bei unserem Unternehmen beworben, Herr Alami?", ar: "لماذا تقدمت بطلب توظيف لدى شركتنا تحديداً، سيد العلمي؟" },
+              { speaker: "Bewerber", de: "Weil Ihr Unternehmen für innovative Projekte bekannt ist und ich meine Erfahrungen im Projektmanagement optimal einbringen könnte.", ar: "لأن شركتكم معروفة بمشاريعها المبتكرة ولأنني أستطيع توظيف خبراتي في إدارة المشاريع بأفضل شكل." },
+              { speaker: "Personalerin", de: "Wie gehen Sie mit Stress und knappen Fristen um?", ar: "كيف تتعامل مع ضغط العمل والمواعيد النهائية الضيقة؟" },
+              { speaker: "Bewerber", de: "Ich behalte stets einen kühlen Kopf, setze klare Prioritäten und kommuniziere offen mit meinem Team.", ar: "أحافظ دائماً على هدوئي، وأحدد أولويات واضحة، وأتواصل بانفتاح مع فريقي." }
+            ],
+            keyWords: [
+              { de: "sich bewerben um (+ Akk)", ar: "يتقدم بطلب للحصول على (وظيفة)" },
+              { de: "die Stärke ≠ die Schwäche", ar: "نقطة القوة ≠ نقطة الضعف" },
+              { de: "die Herausforderung / die Verantwortung", ar: "التحدي / المسؤولية" },
+              { de: "das Gehalt / die Gehaltsvorstellung", ar: "الراتب / الراتب المتوقع" }
+            ],
+            grammarTip: "صيغة (Konjunktiv II) مثل (könnte, würde, hätte) تجعل كلامك في مقابلات العمل أكثر لباقة واحترافية."
+          },
+          {
+            id: "b1-u2", num: 2, icon: "fa-newspaper",
+            title: "الإعلام والأخبار والصحافة (Medien, Nachrichten & Presse)",
+            summary: "مناقشة مصادر الأخبار، وسائل التواصل الاجتماعي، والتفريق بين الحقائق والآراء.",
+            dialogue: [
+              { speaker: "Miriam", de: "Woher informierst du dich eigentlich über aktuelle Nachrichten?", ar: "من أين تستقي معلوماتك حول الأخبار الحالية في الواقع؟" },
+              { speaker: "Tariq", de: "Ich lese morgens Online-Zeitungen und höre auf dem Weg zur Arbeit Podcasts. Soziale Medien nutze ich dafür kaum.", ar: "أقرأ الصحف الإلكترونية صباحاً وأستمع إلى البودكاست في طريقي إلى العمل. نادراً ما أستخدم وسائل التواصل الاجتماعي لذلك." },
+              { speaker: "Miriam", de: "Das finde ich vernünftig, obwohl man auch im Netz seriöse Quellen finden kann, wenn man kritisch bleibt.", ar: "أرى ذلك منطقياً، بالرغم من أنه يمكن إيجاد مصادر موثوقة على الإنترنت أيضاً إذا ظل المرء ناقداً." }
+            ],
+            keyWords: [
+              { de: "die Berichterstattung / die Schlagzeile", ar: "التغطية الإعلامية / العنوان الرئيسي" },
+              { de: "glaubwürdig / seriös ≠ gefälscht", ar: "موثوق / رصين ≠ مزيف" },
+              { de: "sich informieren über (+ Akk)", ar: "يستعلم أو يطلع على" },
+              { de: "die Meinungsfreiheit", ar: "حرية الرأي" }
+            ],
+            grammarTip: "أداة الربط (obwohl) تعني 'بالرغم من' وتُستخدم للتعبير عن التناقض، وتضع الفعل في نهاية الجملة."
+          },
+          {
+            id: "b1-u3", num: 3, icon: "fa-microscope",
+            title: "التعليم العالي والبحث العلمي (Hochschule & Forschung)",
+            summary: "الدراسة الأكاديمية، المنح الدراسية، واستخدام صيغة المصدر مع (zu).",
+            dialogue: [
+              { speaker: "Professor", de: "Haben Sie schon ein Thema für Ihre Masterarbeit gewählt?", ar: "هل اخترت موضوعاً لرسالة الماجستير الخاصة بك بالفعل؟" },
+              { speaker: "Studentin", de: "Ja, ich plane, die Auswirkungen erneuerbarer Energien auf den Strommarkt zu untersuchen.", ar: "نعم، أخطط لدراسة تأثيرات الطاقات المتجددة على سوق الكهرباء." },
+              { speaker: "Professor", de: "Ein hochaktuelles Thema! Es ist wichtig, genügend empirische Daten zu sammeln.", ar: "موضوع في غاية الأهمية والراهنية! من المهم جمع بيانات تجريبية كافية." }
+            ],
+            keyWords: [
+              { de: "forschen / untersuchen / beweisen", ar: "يبحث علمياً / يفحص أو يدرس / يُثبت" },
+              { de: "das Stipendium / der Abschluss", ar: "المنحة الدراسية / الشهادة الجامعية" },
+              { de: "die Wissenschaft / die Erkenntnis", ar: "العلم / المعرفة أو النتيجة العلمية" },
+              { de: "eine Präsentation halten", ar: "يقدم عرضاً تقديمياً" }
+            ],
+            grammarTip: "بنية (Infinitiv mit zu): تُستخدم بعد أفعال مثل (planen, versuchen, hoffen) أو صفات مثل (es ist wichtig): Es ist wichtig, viel zu lesen."
+          },
+          {
+            id: "b1-u4", num: 4, icon: "fa-landmark",
+            title: "السياسة والمجتمع والقوانين (Politik, Gesellschaft & Recht)",
+            summary: "النظام الديمقراطي، الانتخابات، والمشاركة المجتمعية باستخدام المبني للمجهول (Passiv).",
+            dialogue: [
+              { speaker: "Bürger", de: "Wie oft wird in Deutschland eigentlich der Bundestag gewählt?", ar: "كم مرة يُنتخب البرلمان الألماني (البوندستاغ) في الواقع؟" },
+              { speaker: "Politologin", de: "Der Bundestag wird alle vier Jahre von den wahlberechtigten Bürgerinnen und Bürgern gewählt.", ar: "يُنتخب البوندستاغ كل أربع سنوات من قِبل المواطنين والمواطنات الذين يحق لهم التصويت." },
+              { speaker: "Bürger", de: "Und wie werden neue Gesetze verabschiedet?", ar: "وكيف يتم إقرار القوانين الجديدة؟" },
+              { speaker: "Politologin", de: "Sie werden zuerst im Parlament diskutiert und anschließend durch eine Mehrheit beschlossen.", ar: "تُناقش أولاً في البرلمان وبعد ذلك تُقرّ بالأغلبية." }
+            ],
+            keyWords: [
+              { de: "die Demokratie / die Wahl / wählen", ar: "الديمقراطية / الانتخاب / ينتخب" },
+              { de: "das Gesetz / das Recht / die Pflicht", ar: "القانون / الحق / الواجب" },
+              { de: "ehrenamtlich arbeiten", ar: "يعمل بشكل تطوعي" },
+              { de: "die Gleichberechtigung", ar: "المساواة في الحقوق" }
+            ],
+            grammarTip: "المبني للمجهول في الحاضر (Passiv Präsens) يتكون من: werden (مُصرّف) + Partizip II في نهاية الجملة: Das Gesetz wird beschlossen."
+          },
+          {
+            id: "b1-u5", num: 5, icon: "fa-chart-line",
+            title: "الاقتصاد والاستهلاك (Wirtschaft & Konsum)",
+            summary: "التضخم، الادخار، التجارة المستدامة، وأدوات الربط المزدوجة.",
+            dialogue: [
+              { speaker: "Analyst", de: "Viele Verbraucher achten heute sowohl auf den Preis als auch auf die Nachhaltigkeit der Produkte.", ar: "الكثير من المستهلكين ينتبهون اليوم إلى السعر وإلى استدامة المنتجات على حد سواء." },
+              { speaker: "Moderatorin", de: "Stimmt, aber wegen der gestiegenen Lebenshaltungskosten müssen viele Familien stärker sparen.", ar: "صحيح، ولكن بسبب ارتفاع تكاليف المعيشة تضطر عائلات كثيرة إلى الادخار بشكل أكبر." }
+            ],
+            keyWords: [
+              { de: "der Verbraucher / der Konsum", ar: "المستهلك / الاستهلاك" },
+              { de: "die Nachhaltigkeit / nachhaltig", ar: "الاستدامة / مستدام" },
+              { de: "investieren / sparen / ausgeben", ar: "يستثمر / يدخر / ينفق" },
+              { de: "das Angebot und die Nachfrage", ar: "العرض والطلب" }
+            ],
+            grammarTip: "أداة الربط المزدوجة (sowohl ... als auch) تعني 'كلا من ... و ...' وتُستخدم للربط الإيجابي بين عنصرين."
+          },
+          {
+            id: "b1-u6", num: 6, icon: "fa-masks-theater",
+            title: "الثقافة والأدب والفنون (Kultur, Literatur & Kunst)",
+            summary: "زيارة المتاحف والمسارح، وصف الأعمال الفنية، واستخدام الجمل الموصولة (Relativsätze).",
+            dialogue: [
+              { speaker: "Nora", de: "Wie hat dir das Theaterstück gefallen, das wir gestern gesehen haben?", ar: "كيف أعجبتك المسرحية التي شاهدناها بالأمس؟" },
+              { speaker: "Karim", de: "Die Schauspieler, die die Hauptrollen gespielt haben, waren absolut beeindruckend!", ar: "الممثلون الذين لعبوا الأدوار الرئيسية كانوا مذهلين تماماً!" }
+            ],
+            keyWords: [
+              { de: "die Ausstellung / das Museum / die Bühne", ar: "المعرض / المتحف / خشبة المسرح" },
+              { de: "der Schriftsteller / der Regisseur", ar: "الكاتب الأديب / المخرج" },
+              { de: "beeindruckend / sehenswert", ar: "مذهل / يستحق المشاهدة" },
+              { de: "die kulturelle Vielfalt", ar: "التنوع الثقافي" }
+            ],
+            grammarTip: "في الجملة الموصولة (Relativsatz)، يتطابق ضمير الوصل في الجنس والعدد مع الاسم الذي يسبقه، ويُحدد إعرابه حسب موقعه داخل الجملة الموصولة."
+          },
+          {
+            id: "b1-u7", num: 7, icon: "fa-robot",
+            title: "التطور الرقمي والذكاء الاصطناعي (Digitalisierung & KI)",
+            summary: "تأثير الذكاء الاصطناعي على المستقبل، حماية البيانات، والتعبير عن الرأي.",
+            dialogue: [
+              { speaker: "Samira", de: "Meiner Meinung nach wird künstliche Intelligenz unseren Arbeitsalltag in den nächsten Jahren stark verändern.", ar: "في رأيي، سيُغيّر الذكاء الاصطناعي روتين عملنا اليومي بشكل كبير في السنوات القادمة." },
+              { speaker: "Lukas", de: "Ich bin davon überzeugt, dass KI viele Routineaufgaben übernehmen wird, aber menschliche Kreativität bleibt unersetzlich.", ar: "أنا مقتنع بأن الذكاء الاصطناعي سيتولى العديد من المهام الروتينية، لكن الإبداع البشري يظل لا غنى عنه." }
+            ],
+            keyWords: [
+              { de: "die künstliche Intelligenz (KI)", ar: "الذكاء الاصطناعي" },
+              { de: "der Datenschutz / die Sicherheit", ar: "حماية البيانات / الأمان" },
+              { de: "automatisieren / entwickeln", ar: "يؤتمت / يطوّر" },
+              { de: "Chancen und Risiken", ar: "الفرص والمخاطر" }
+            ],
+            grammarTip: "زمن المستقبل (Futur I) يتكون من: werden (مُصرّف) + الفعل الأساسي في المصدر في نهاية الجملة: KI wird viel verändern."
+          },
+          {
+            id: "b1-u8", num: 8, icon: "fa-compass",
+            title: "التخطيط للمستقبل والطموحات (Zukunftspläne & Ziele)",
+            summary: "وضع الأهداف المهنية والشخصية، واستخدام الروابط الزمنية (nachdem, bevor, während).",
+            dialogue: [
+              { speaker: "Amira", de: "Was möchtest du machen, nachdem du deine B1-Prüfung erfolgreich bestanden hast?", ar: "ماذا تود أن تفعل بعد أن تجتاز امتحان B1 بنجاح؟" },
+              { speaker: "Youssef", de: "Nachdem ich das Zertifikat erhalten habe, werde ich mich direkt für ein Masterstudium in Deutschland bewerben.", ar: "بعد أن أحصل على الشهادة، سأتقدم مباشرة بطلب لدراسة الماجستير في ألمانيا." }
+            ],
+            keyWords: [
+              { de: "das Ziel erreichen / verwirklichen", ar: "يحقق الهدف" },
+              { de: "die Zukunft / die Perspektive", ar: "المستقبل / الأفق أو المنظور" },
+              { de: "sich weiterentwickeln", ar: "يطور نفسه" },
+              { de: "entschlossen / ehrgeizig", ar: "عازم / طموح" }
+            ],
+            grammarTip: "مع أداة الربط الزمنية (nachdem - بعد أن)، يكون زمن الجملة الجانبية أسبق بدرجة من الجملة الرئيسية (مثلاً Perfekt مع Präsens)."
+          }
+        ],
+        vocabulary: [
+          { de: "sich bewerben", article: "", plural: "bewarb sich / hat sich beworben", ar: "يتقدم بطلب توظيف", cat: "verbs", exDe: "Er hat sich auf drei verschiedene Stellen beworben.", exAr: "تقدم بطلب لثلاث وظائف مختلفة." },
+          { de: "überzeugen", article: "", plural: "überzeugte / hat überzeugt", ar: "يُقنع", cat: "verbs", exDe: "Ihre Argumente haben mich vollkommen überzeugt.", exAr: "حججك أقنعتني تماماً." },
+          { de: "vermeiden", article: "", plural: "vermied / hat vermieden", ar: "يتجنب", cat: "verbs", exDe: "Man sollte unnötige Missverständnisse vermeiden.", exAr: "ينبغي تجنب سوء الفهم غير الضروري." },
+          { de: "Herausforderung", article: "die", plural: "die Herausforderungen", ar: "التحدي", cat: "nouns", exDe: "Eine neue Sprache zu lernen ist eine spannende Herausforderung.", exAr: "تعلم لغة جديدة هو تحدٍّ مثير." },
+          { de: "Verantwortung", article: "die", plural: "مفرد فقط", ar: "المسؤولية", cat: "nouns", exDe: "Führungskräfte tragen eine große Verantwortung.", exAr: "المديرون يتحملون مسؤولية كبيرة." },
+          { de: "Voraussetzung", article: "die", plural: "die Voraussetzungen", ar: "الشرط الأساسي / المتطلب", cat: "nouns", exDe: "Gute Deutschkenntnisse sind eine wichtige Voraussetzung.", exAr: "المعرفة الجيدة بالألمانية هي شرط أساسي مهم." },
+          { de: "Ergebnis", article: "das", plural: "die Ergebnisse", ar: "النتيجة", cat: "nouns", exDe: "Die Ergebnisse der Studie wurden gestern veröffentlicht.", exAr: "نُشرت نتائج الدراسة بالأمس." },
+          { de: "zuverlässig ≠ unzuverlässig", article: "", plural: "صِفة", ar: "موثوق / يُعتمد عليه", cat: "adjectives", exDe: "Ein guter Mitarbeiter muss pünktlich und zuverlässig sein.", exAr: "الموظف الجيد يجب أن يكون منضبطاً ويُعتمد عليه." },
+          { de: "sowohl ... als auch", article: "", plural: "أداة ربط", ar: "كلا من ... و ...", cat: "prepositions", exDe: "Sie spricht sowohl Deutsch als auch Französisch fließend.", exAr: "هي تتحدث كلاً من الألمانية والفرنسية بطلاقة." },
+          { de: "obwohl", article: "", plural: "أداة ربط", ar: "بالرغم من", cat: "prepositions", exDe: "Obwohl die Prüfung schwer war, haben alle bestanden.", exAr: "بالرغم من أن الامتحان كان صعباً، فقد نجح الجميع." }
+        ],
+        grammar: [
+          {
+            title: "1. المبني للمجهول (Das Passiv: Präsens & Präteritum)",
+            explanation: "نستخدم المبني للمجهول عندما يكون الحدث نفسه أهم من الشخص الذي قام به. يتكون من الفعل المساعد (werden) + التصريف الثالث (Partizip II).",
+            table: {
+              headers: ["الزمن", "التركيب", "مثال بالألمانية", "الترجمة"],
+              rows: [
+                ["الحاضر (Präsens)", "wird / werden + Partizip II", "Das Haus wird gebaut.", "يُبنى المنزل."],
+                ["الماضي البسيط (Präteritum)", "wurde / wurden + Partizip II", "Das Haus wurde gebaut.", "بُني المنزل."],
+                ["مع فعل ناقص (Modalverb)", "muss + Partizip II + werden", "Das Haus muss gebaut werden.", "يجب أن يُبنى المنزل."]
+              ]
+            },
+            examples: [
+              { de: "In Deutschland wird viel Wert auf Pünktlichkeit gelegt.", ar: "في ألمانيا يُولى اهتمام كبير للانضباط في المواعيد." },
+              { de: "Die E-Mail wurde schon gestern beantwortet.", ar: "تمت الإجابة على البريد الإلكتروني بالأمس بالفعل." }
+            ]
+          },
+          {
+            title: "2. صيغة التمني والطلب المهذب (Konjunktiv II)",
+            explanation: "تُستخدم للتعبير عن أمنيات غير واقعية في الحاضر أو لتوجيه طلبات مهذبة جداً.",
+            examples: [
+              { de: "Wenn ich im Lotto gewinnen würde, würde ich eine Weltreise machen.", ar: "لو ربحت في اليانصيب، لقمت برحلة حول العالم." },
+              { de: "Könnten Sie bitte das Fenster schließen? Es zieht.", ar: "هل يمكنك إغلاق النافذة من فضلك؟ هناك تيار هوائي." }
+            ]
+          },
+          {
+            title: "3. الجمل الموصولة (Relativsätze)",
+            explanation: "الجملة الموصولة تصف اسماً سابقاً وتكون جملة جانبية (الفعل في النهاية). ضمير الوصل يشبه أداة التعريف (der, die, das) ما عدا في Dativ الجمع (denen).",
+            examples: [
+              { de: "Das ist der Kollege, der mir gestern geholfen hat.", ar: "هذا هو الزميل الذي ساعدني بالأمس. (Nominativ)" },
+              { de: "Die Stadt, in der ich wohne, ist sehr lebendig.", ar: "المدينة التي أسكن فيها نابضة بالحياة جداً. (Dativ)" }
+            ]
+          },
+          {
+            title: "4. أدوات الربط المزدوجة والروابط المتقدمة (Zweiteilige Konnektoren)",
+            explanation: "تُستخدم لربط الأفكار بمستوى لغوي متقدم ومطلوب في امتحان B1:",
+            table: {
+              headers: ["الأداة", "المعنى", "مثال تطبيقي"],
+              rows: [
+                ["sowohl ... als auch", "كلا من ... و ...", "Er spricht sowohl Deutsch als auch Englisch."],
+                ["weder ... noch", "لا ... ولا ...", "Ich trinke weder Kaffee noch schwarzen Tee."],
+                ["zwar ..., aber", "صحيح أن ... ولكن ...", "Die Wohnung ist zwar klein, aber sehr gemütlich."],
+                ["je + Komparativ, desto + Komparativ", "كلما ... كلما ...", "Je mehr man übt, desto besser spricht man."]
+              ]
+            },
+            examples: [
+              { de: "Je mehr Vokabeln du lernst, desto leichter verstehst du deutsche Texte.", ar: "كلما تعلمت مفردات أكثر، كلما فهمت النصوص الألمانية بسهولة أكبر." }
+            ]
+          }
+        ],
+        reading: [
+          {
+            title: "1. مستقبل العمل والذكاء الاصطناعي (Die Zukunft der Arbeit und KI)",
+            badge: "B1 - نص 1",
+            paragraphs: [
+              { de: "Die rasante Entwicklung der künstlichen Intelligenz verändert nicht nur unseren Alltag, sondern auch den gesamten Arbeitsmarkt. Viele Routineaufgaben, die früher von Menschen erledigt wurden, werden heute bereits von intelligenten Algorithmen übernommen.", ar: "إن التطور السريع للذكاء الاصطناعي لا يغير حياتنا اليومية فحسب، بل يغير سوق العمل بأكمله أيضاً. العديد من المهام الروتينية التي كانت تُنجز سابقاً من قِبل البشر، تتولاها اليوم بالفعل خوارزميات ذكية." },
+              { de: "Experten sind sich einig, dass lebenslanges Lernen immer wichtiger wird. Wer bereit ist, sich regelmäßig weiterzubilden und digitale Kompetenzen zu erwerben, hat auch in Zukunft ausgezeichnete Berufschancen.", ar: "يتفق الخبراء على أن التعلم مدى الحياة يصبح أكثر أهمية باستمرار. فمن يكون مستعداً للتدريب المستمر بانتظام واكتساب مهارات رقمية، ستكون لديه فرص مهنية ممتازة في المستقبل أيضاً." },
+              { de: "Gleichzeitig gewinnen soziale Fähigkeiten wie Empathie, Teamarbeit und kreatives Problemlösen an Bedeutung, da Maschinen diese menschlichen Qualitäten nicht vollständig ersetzen können.", ar: "في الوقت نفسه، تكتسب المهارات الاجتماعية مثل التعاطف والعمل الجماعي وحل المشكلات الإبداعي أهمية متزايدة، لأن الآلات لا تستطيع استبدال هذه الصفات البشرية بالكامل." }
+            ],
+            difficultWords: [
+              { de: "lebenslanges Lernen", ar: "التعلم مدى الحياة" },
+              { de: "die Empathie", ar: "التعاطف" },
+              { de: "ersetzen", ar: "يستبدل" }
+            ],
+            question: {
+              q: "ما هي المهارات التي تزداد أهميتها في عصر الذكاء الاصطناعي حسب النص؟",
+              options: ["الأعمال اليدوية الروتينية فقط", "التعلم مدى الحياة والمهارات الاجتماعية والإبداع", "الابتعاد عن التكنولوجيا تماماً"],
+              correct: 1
+            }
+          },
+          {
+            title: "2. العيش في المدن الكبرى أم في الريف؟ (Stadtleben oder Landleben?)",
+            badge: "B1 - نص 2",
+            paragraphs: [
+              { de: "Die Frage, ob man lieber in einer Großstadt oder auf dem Land leben sollte, beschäftigt viele Familien. Während Großstädte ein vielfältiges Kulturangebot, bessere Karrierechancen und kurze Wege bieten, leiden viele Bewohner unter hohen Mieten und Lärm.", ar: "إن مسألة ما إذا كان من الأفضل العيش في مدينة كبرى أم في الريف تشغل بال العديد من العائلات. فبينما توفر المدن الكبرى عروضاً ثقافية متنوعة وفرصاً مهنية أفضل ومسافات قصيرة، يعاني الكثير من السكان من ارتفاع الإيجارات والضوضاء." },
+              { de: "Auf dem Land hingegen genießt man frische Luft, Ruhe und viel Platz in der Natur. Dank moderner Homeoffice-Möglichkeiten ziehen heute immer mehr junge Familien aufs Land, ohne ihren Job in der Stadt aufgeben zu müssen.", ar: "في الريف على النقيض من ذلك، يستمتع المرء بالهواء النقي والهدوء والمساحة الواسعة في الطبيعة. وبفضل إمكانيات العمل عن بُعد الحديثة، ينتقل اليوم المزيد من العائلات الشابة إلى الريف دون الاضطرار للتخلي عن وظائفهم في المدينة." }
+            ],
+            difficultWords: [
+              { de: "das Kulturangebot", ar: "العروض الثقافية" },
+              { de: "aufgeben", ar: "يتخلى عن" }
+            ],
+            question: {
+              q: "ما الذي سهل على العائلات الشابة الانتقال للعيش في الريف؟",
+              options: ["إلغاء جميع الوظائف في المدن", "إمكانيات العمل عن بُعد (Homeoffice)", "عدم وجود مدارس في المدن"],
+              correct: 1
+            }
+          },
+          {
+            title: "3. الاستهلاك المستدام وحماية المناخ (Nachhaltiger Konsum)",
+            badge: "B1 - نص 3",
+            paragraphs: [
+              { de: "Immer mehr Verbraucher überlegen vor dem Kauf, wie und unter welchen Bedingungen ein Produkt hergestellt wurde. Nachhaltiger Konsum bedeutet, bewusste Entscheidungen zu treffen, um Ressourcen zu schonen.", ar: "المزيد والمزيد من المستهلكين يفكرون قبل الشراء في كيفية وتحت أي ظروف تم تصنيع المنتج. الاستهلاك المستدام يعني اتخاذ قرارات واعية للحفاظ على الموارد." },
+              { de: "Dazu gehört beispielsweise, regionale und saisonale Lebensmittel zu kaufen, langlebige Produkte zu reparieren statt sie sofort wegzuwerfen und auf unnötige Plastikverpackungen zu verzichten.", ar: "يشمل ذلك على سبيل المثال شراء الأغذية المحلية والموسمية، وإصلاح المنتجات المعمرة بدلاً من رميها فوراً، والتخلي عن العبوات البلاستيكية غير الضرورية." }
+            ],
+            difficultWords: [
+              { de: "herstellen", ar: "يُصنّع / يُنتج" },
+              { de: "verzichten auf (+ Akk)", ar: "يتخلى عن / يستغني عن" }
+            ],
+            question: {
+              q: "ماذا يعني الاستهلاك المستدام؟",
+              options: ["شراء منتجات رخيصة ورميها بسرعة", "اتخاذ قرارات شراء واعية للحفاظ على الموارد", "استخدام أكبر قدر من البلاستيك"],
+              correct: 1
+            }
+          },
+          {
+            title: "4. فوائد تعدد اللغات في الحياة والعمل (Die Vorteile der Mehrsprachigkeit)",
+            badge: "B1 - نص 4",
+            paragraphs: [
+              { de: "Wer mehrere Sprachen spricht, öffnet sich nicht nur neue berufliche Türen, sondern lernt auch andere Kulturen und Denkweisen besser verstehen. Studien zeigen, dass das Lernen von Fremdsprachen das Gehirn aktiv hält und die Konzentration fördert.", ar: "من يتحدث لغات متعددة لا يفتح لنفسه أبواباً مهنية جديدة فحسب، بل يتعلم أيضاً فهم ثقافات وطرق تفكير أخرى بشكل أفضل. وتظهر الدراسات أن تعلم اللغات الأجنبية يُبقي الدماغ نشطاً ويعزز التركيز." },
+              { de: "Obwohl der Weg zu einer neuen Sprache manchmal Geduld erfordert, lohnt sich jede Stunde, die man investiert. Schon nach kurzer Zeit kann man internationale Freundschaften schließen.", ar: "وبالرغم من أن الطريق إلى لغة جديدة يتطلب أحياناً الصبر، إلا أن كل ساعة يستثمرها المرء تستحق العناء. فبعد وقت قصير يمكن للمرء تكوين صداقات دولية." }
+            ],
+            difficultWords: [
+              { de: "die Mehrsprachigkeit", ar: "تعدد اللغات" },
+              { de: "sich lohnen", ar: "يستحق العناء / يجدي نفعاً" }
+            ],
+            question: {
+              q: "ماذا تظهر الدراسات حول تعلم اللغات الأجنبية؟",
+              options: ["أنه يسبب التعب الدائم", "أنه يُبقي الدماغ نشطاً ويعزز التركيز", "أنه غير مفيد في العمل"],
+              correct: 1
+            }
+          }
+        ],
+        exercises: [
+          { type: "choice", question: "حوّل الجملة إلى المبني للمجهول (Passiv): Man baut hier eine neue Schule. → Hier ___ eine neue Schule ___.", audioText: "Hier wird eine neue Schule gebaut.", options: ["wird ... gebaut", "wurde ... bauen", "ist ... gebaut", "hat ... gebaut"], correct: 0, explanation: "المبني للمجهول في الحاضر يتكون من wird (للمفرد) + Partizip II (gebaut)." },
+          { type: "choice", question: "اختر أداة الربط المزدوجة الصحيحة: Ich trinke ___ Kaffee ___ Tee, sondern nur Wasser.", audioText: "Ich trinke weder Kaffee noch Tee, sondern nur Wasser.", options: ["sowohl ... als auch", "weder ... noch", "zwar ... aber", "entweder ... oder"], correct: 1, explanation: "weder ... noch تعني 'لا ... ولا ...' وتُستخدم للنفي المزدوج." },
+          { type: "listening", question: "استمع للجملة واختر المعنى الصحيح:", audioText: "Je mehr man übt, desto besser spricht man.", options: ["كلما تدرب المرء أكثر، كلما تحدث بشكل أفضل.", "التدريب الكثير غير ضروري.", "التحدث بالألمانية صعب للغاية.", "لقد أنهيت تدريبي بنجاح."], correct: 0, explanation: "je ... desto تعني 'كلما ... كلما ...'." },
+          { type: "choice", question: "اختر ضمير الوصل الصحيح: Das ist die Frau, ___ ich gestern geholfen habe.", audioText: "Das ist die Frau, der ich gestern geholfen habe.", options: ["die", "der", "den", "das"], correct: 1, explanation: "الفعل helfen يأخذ Dativ، وكلمة Frau مؤنثة (die)، وفي حالة Dativ تتحول die إلى der." },
+          { type: "choice", question: "أكمل بنية المصدر مع (zu): Ich habe keine Zeit, heute ins Kino ___.", audioText: "Ich habe keine Zeit, heute ins Kino zu gehen.", options: ["gehen", "zu gehen", "gegangen", "gehe"], correct: 1, explanation: "بعد تعبير Ich habe keine Zeit نستخدم المصدر مسبوقاً بـ zu: zu gehen." },
+          { type: "listening", question: "استمع جيداً للجملة وحدد زمنها:", audioText: "Künstliche Intelligenz wird unseren Alltag stark verändern.", options: ["الماضي التام (Perfekt)", "المستقبل (Futur I)", "صيغة الأمر (Imperativ)", "الماضي البسيط (Präteritum)"], correct: 1, explanation: "استخدام wird + المصدر (verändern) في النهاية يشير إلى زمن المستقبل (Futur I)." }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    let currentLevel = 'A1';
+    let currentTab = 'lessons';
+    let speechRate = 1.0;
+    let xpPoints = parseInt(localStorage.getItem('deutschpro_xp') || '0', 10);
+    let completedLessons = JSON.parse(localStorage.getItem('deutschpro_completed_lessons') || '[]');
+    let savedFlashcards = JSON.parse(localStorage.getItem('deutschpro_flashcards') || '[]');
+    let isDarkMode = localStorage.getItem('deutschpro_dark') === 'true';
+
+    // Lesson Detail Modal / View State
+    let activeLessonId = null;
+
+    // Vocabulary Filter State
+    let vocabSearchQuery = '';
+    let vocabCategoryFilter = 'all';
+    let showOnlySavedFlashcards = false;
+
+    // Reading Quiz Answers State
+    let readingQuizState = {};
+
+    // Exercise Bank State
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let selectedOptionIndex = null;
+
+    // Audio State
+    let activeAudioBtnId = null;
+
+    // =========================================================================
+    // 3. INITIALIZATION & THEME
+    // =========================================================================
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById('theme-icon');
+      if (isDarkMode) {
+        htmlEl.classList.add('dark');
+        iconEl.className = 'fa-solid fa-sun text-amber-400';
+      } else {
+        htmlEl.classList.remove('dark');
+        iconEl.className = 'fa-solid fa-moon text-amber-300';
+      }
+    }
+
+    function toggleDarkMode() {
+      isDarkMode = !isDarkMode;
+      localStorage.setItem('deutschpro_dark', isDarkMode);
+      applyTheme();
+    }
+
+    function updateGlobalStats() {
+      document.getElementById('xp-display').textContent = `${xpPoints} XP`;
+      document.getElementById('saved-words-count').textContent = savedFlashcards.length;
+
+      // Total lessons across A1, A2, B1 = 24
+      const totalLessons = 24;
+      const pct = Math.min(100, Math.round((completedLessons.length / totalLessons) * 100));
+      document.getElementById('global-progress-pct').textContent = `${pct}%`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+
+      // Current level completed lessons count
+      const levelLessons = encyclopedia[currentLevel].lessons;
+      const levelDoneCount = levelLessons.filter(l => completedLessons.includes(l.id)).length;
+      document.getElementById('level-lessons-progress').textContent = `${levelDoneCount} / ${levelLessons.length} وحدات`;
+    }
+
+    function addXP(pts) {
+      xpPoints += pts;
+      localStorage.setItem('deutschpro_xp', xpPoints);
+      updateGlobalStats();
+    }
+
+    // =========================================================================
+    // 4. GERMAN SPEECH ENGINE (Web Speech API - de-DE)
+    // =========================================================================
+    function speakGerman(text, btnId = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast("متصفحك لا يدعم ميزة النطق الصوتي.", "error");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      resetAudioVisuals();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'de-DE';
+      utterance.rate = speechRate;
+      utterance.pitch = 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const bestDeVoice = voices.find(v => v.lang.includes('de-DE') && (v.name.includes('Google') || v.name.includes('Anna') || v.name.includes('Natural')))
+                       || voices.find(v => v.lang.includes('de'));
+      if (bestDeVoice) {
+        utterance.voice = bestDeVoice;
+      }
+
+      // Show global wave animation
+      const waveEl = document.getElementById('global-wave');
+      if (waveEl) {
+        waveEl.classList.remove('hidden');
+        waveEl.classList.add('flex');
+      }
+
+      if (btnId) {
+        activeAudioBtnId = btnId;
+        const btnEl = document.getElementById(btnId);
+        if (btnEl) {
+          btnEl.classList.add('ring-2', 'ring-amber-400', '!bg-amber-500', '!text-slate-950');
+        }
+      }
+
+      utterance.onend = () => resetAudioVisuals();
+      utterance.onerror = () => resetAudioVisuals();
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function resetAudioVisuals() {
+      const waveEl = document.getElementById('global-wave');
+      if (waveEl) {
+        waveEl.classList.add('hidden');
+        waveEl.classList.remove('flex');
+      }
+      if (activeAudioBtnId) {
+        const btnEl = document.getElementById(activeAudioBtnId);
+        if (btnEl) {
+          btnEl.classList.remove('ring-2', 'ring-amber-400', '!bg-amber-500', '!text-slate-950');
+        }
+        activeAudioBtnId = null;
+      }
+    }
+
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      const btnNormal = document.getElementById('rate-normal');
+      const btnSlow = document.getElementById('rate-slow');
+      if (rate === 1.0) {
+        btnNormal.className = "px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950";
+        btnSlow.className = "px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white";
+        showToast("سرعة النطق: عادية (1.0x)");
+      } else {
+        btnSlow.className = "px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950";
+        btnNormal.className = "px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white";
+        showToast("سرعة النطق: بطيئة للتركيز (0.7x)");
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function showToast(msg, type = "info") {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      const icon = document.getElementById('toast-icon');
+      text.textContent = msg;
+      icon.className = type === "error"
+        ? "fa-solid fa-circle-exclamation text-rose-400"
+        : "fa-solid fa-circle-check text-amber-400";
+      box.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    function escapeQuotes(str) {
+      return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION HANDLERS
+    // =========================================================================
+    function selectLevel(level) {
+      currentLevel = level;
+      activeLessonId = null;
+      currentQuizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      selectedOptionIndex = null;
+
+      ['A1', 'A2', 'B1'].forEach(lvl => {
+        const btn = document.getElementById(`lvl-btn-${lvl}`);
+        if (lvl === level) {
+          btn.className = "lvl-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-amber-500 text-slate-950 shadow";
+        } else {
+          btn.className = "lvl-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-slate-700/70 text-slate-200 hover:bg-slate-700";
+        }
+      });
+
+      const data = encyclopedia[level];
+      document.getElementById('banner-badge').textContent = level;
+      document.getElementById('banner-title').textContent = data.title;
+      document.getElementById('banner-desc').textContent = data.description;
+      updateGlobalStats();
+      renderCurrentSection();
+    }
+
+    function selectTab(tab, onlySaved = false) {
+      currentTab = tab;
+      activeLessonId = null;
+      showOnlySavedFlashcards = onlySaved;
+
+      ['lessons', 'vocabulary', 'grammar', 'reading', 'exercises', 'translator'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = "nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 shadow-sm";
+        } else {
+          btn.className = "nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+        }
+      });
+
+      renderCurrentSection();
+    }
+
+    function renderCurrentSection() {
+      const container = document.getElementById('app-content');
+      const data = encyclopedia[currentLevel];
+
+      if (currentTab === 'lessons') {
+        if (activeLessonId) {
+          const lesson = data.lessons.find(l => l.id === activeLessonId);
+          renderSingleLessonDetail(container, lesson);
+        } else {
+          renderLessonsGrid(container, data.lessons);
+        }
+      } else if (currentTab === 'vocabulary') {
+        renderVocabularyBank(container);
+      } else if (currentTab === 'grammar') {
+        renderGrammarEncyclopedia(container, data.grammar);
+      } else if (currentTab === 'reading') {
+        renderReadingTexts(container, data.reading);
+      } else if (currentTab === 'exercises') {
+        renderExerciseBank(container, data.exercises);
+      } else if (currentTab === 'translator') {
+        renderSmartTranslator(container);
+      }
+    }
+
+    // =========================================================================
+    // 6. SECTION 1: 8 UNITS PER LEVEL & DETAILED LESSON VIEW
+    // =========================================================================
+    function renderLessonsGrid(container, lessons) {
+      let html = `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          ${lessons.map(lesson => {
+            const isDone = completedLessons.includes(lesson.id);
+            return `
+              <div onclick="openLessonDetail('${lesson.id}')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-2xl p-5 border ${isDone ? 'border-emerald-400 dark:border-emerald-600' : 'border-slate-200 dark:border-slate-800'} hover:border-amber-400 dark:hover:border-amber-500 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="w-11 h-11 rounded-2xl ${isDone ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400' : 'bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400'} flex items-center justify-center text-lg group-hover:scale-105 transition">
+                      <i class="fa-solid ${lesson.icon}"></i>
+                    </div>
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${isDone ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">
+                      ${isDone ? '<i class="fa-solid fa-check ml-1"></i> مكتمل' : `الوحدة ${lesson.num}`}
+                    </span>
+                  </div>
+                  <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2 leading-snug group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">
+                    ${lesson.title}
+                  </h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                    ${lesson.summary}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <span>فتح الدرس والحوار</span>
+                  <i class="fa-solid fa-arrow-left text-amber-500 group-hover:-translate-x-1 transition"></i>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      container.innerHTML = html;
+    }
+
+    function openLessonDetail(lessonId) {
+      activeLessonId = lessonId;
+      renderCurrentSection();
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    }
+
+    function closeLessonDetail() {
+      activeLessonId = null;
+      renderCurrentSection();
+    }
+
+    function toggleLessonComplete(lessonId) {
+      if (completedLessons.includes(lessonId)) {
+        completedLessons = completedLessons.filter(id => id !== lessonId);
+        showToast("تم إلغاء تحديد الوحدة كمكتملة.");
+      } else {
+        completedLessons.push(lessonId);
+        addXP(50);
+        showToast("رائع! أتممت الوحدة وحصلت على +50 XP 🎉");
+      }
+      localStorage.setItem('deutschpro_completed_lessons', JSON.stringify(completedLessons));
+      updateGlobalStats();
+      renderCurrentSection();
+    }
+
+    function renderSingleLessonDetail(container, lesson) {
+      const isDone = completedLessons.includes(lesson.id);
+      const fullDialogueText = lesson.dialogue.map(d => d.de).join(' ');
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Back & Complete Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <button onclick="closeLessonDetail()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold transition flex items-center gap-2">
+              <i class="fa-solid fa-arrow-right"></i>
+              <span>العودة إلى جميع وحدات ${currentLevel}</span>
+            </button>
+
+            <button onclick="toggleLessonComplete('${lesson.id}')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 shadow ${isDone ? 'bg-emerald-600 text-white' : 'bg-amber-500 hover:bg-amber-400 text-slate-950'}">
+              <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-award'}"></i>
+              <span>${isDone ? 'تم إتمام الوحدة (مكتمل)' : 'إتمام الوحدة وكسب +50 XP'}</span>
+            </button>
+          </div>
+
+          <!-- Lesson Header Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="px-3 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-extrabold">الوحدة ${lesson.num} • مستوى ${currentLevel}</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2">${lesson.title}</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">${lesson.summary}</p>
+          </div>
+
+          <!-- Interactive Dialogue Section -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+            <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-comments text-amber-400 text-lg"></i>
+                <h3 class="text-base sm:text-lg font-extrabold">الحوار التطبيقي للوحدة (Dialog)</h3>
+              </div>
+              <button id="dlg-full-btn" onclick="speakGerman('${escapeQuotes(fullDialogueText)}', 'dlg-full-btn')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition flex items-center gap-2">
+                <i class="fa-solid fa-play"></i>
+                <span>تشغيل الحوار كاملاً</span>
+              </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+              ${lesson.dialogue.map((line, idx) => {
+                const lineBtnId = `dlg-line-${idx}`;
+                return `
+                  <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-german">${line.speaker}</span>
+                      </div>
+                      <p class="de-text text-base sm:text-lg font-bold text-slate-900 dark:text-white">${line.de}</p>
+                      <p class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-400 font-semibold">${line.ar}</p>
+                    </div>
+                    <button id="${lineBtnId}" onclick="speakGerman('${escapeQuotes(line.de)}', '${lineBtnId}')" class="self-start sm:self-center w-10 h-10 rounded-xl bg-white dark:bg-slate-700 hover:bg-amber-500 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 flex items-center justify-center shrink-0 transition shadow-sm">
+                      <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Key Vocabulary & Grammar Summary Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Key Vocabulary -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-key text-amber-500"></i>
+                <span>أهم عبارات ومفردات الوحدة</span>
+              </h3>
+              <div class="space-y-3">
+                ${lesson.keyWords.map((kw, kIdx) => {
+                  const kwBtn = `kw-btn-${kIdx}`;
+                  return `
+                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 flex items-center justify-between gap-3">
+                      <div>
+                        <div class="de-text text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${kw.de}</div>
+                        <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">${kw.ar}</div>
+                      </div>
+                      <button id="${kwBtn}" onclick="speakGerman('${escapeQuotes(kw.de)}', '${kwBtn}')" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-700 hover:bg-amber-500 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 flex items-center justify-center shrink-0 transition">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Grammar Tip -->
+            <div class="lg:col-span-5 bg-indigo-50/80 dark:bg-indigo-950/30 rounded-2xl p-6 border border-indigo-200 dark:border-indigo-900/60 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center mb-4">
+                  <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <h3 class="text-base font-extrabold text-indigo-950 dark:text-indigo-200 mb-2">القاعدة الذهبية للوحدة</h3>
+                <p class="text-sm text-indigo-900 dark:text-indigo-300 leading-relaxed">
+                  ${lesson.grammarTip}
+                </p>
+              </div>
+              <button onclick="selectTab('grammar')" class="mt-6 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                استكشاف موسوعة القواعد الكاملة
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. SECTION 2: COMPREHENSIVE VOCABULARY & FLASHCARDS
+    // =========================================================================
+    function getAllVocabularyForView() {
+      if (showOnlySavedFlashcards) {
+        // Combine all levels to find saved flashcards
+        const all = [
+          ...encyclopedia.A1.vocabulary.map(v => ({ ...v, lvl: 'A1' })),
+          ...encyclopedia.A2.vocabulary.map(v => ({ ...v, lvl: 'A2' })),
+          ...encyclopedia.B1.vocabulary.map(v => ({ ...v, lvl: 'B1' }))
+        ];
+        return all.filter(item => savedFlashcards.includes(item.de));
+      }
+      return encyclopedia[currentLevel].vocabulary.map(v => ({ ...v, lvl: currentLevel }));
+    }
+
+    function toggleSaveFlashcard(wordDe) {
+      if (savedFlashcards.includes(wordDe)) {
+        savedFlashcards = savedFlashcards.filter(w => w !== wordDe);
+        showToast("تمت إزالة الكلمة من قائمة المراجعة.");
+      } else {
+        savedFlashcards.push(wordDe);
+        showToast("تم حفظ الكلمة في بطاقات المراجعة (Flashcards)!");
+      }
+      localStorage.setItem('deutschpro_flashcards', JSON.stringify(savedFlashcards));
+      updateGlobalStats();
+      renderCurrentSection();
+    }
+
+    function getArticleBadgeHtml(article) {
+      if (!article) return '';
+      if (article === 'der') {
+        return `<span class="font-german font-extrabold text-xs px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">der</span>`;
+      }
+      if (article === 'die') {
+        return `<span class="font-german font-extrabold text-xs px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">die</span>`;
+      }
+      if (article === 'das') {
+        return `<span class="font-german font-extrabold text-xs px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">das</span>`;
+      }
+      return '';
+    }
+
+    function renderVocabularyBank(container) {
+      let list = getAllVocabularyForView();
+
+      if (vocabCategoryFilter !== 'all') {
+        list = list.filter(v => v.cat === vocabCategoryFilter);
+      }
+
+      if (vocabSearchQuery.trim() !== '') {
+        const q = vocabSearchQuery.toLowerCase().trim();
+        list = list.filter(v =>
+          v.de.toLowerCase().includes(q) ||
+          v.ar.toLowerCase().includes(q) ||
+          v.exDe.toLowerCase().includes(q)
+        );
+      }
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Search & Filter Controls -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex flex-col md:flex-row gap-3">
+              <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute right-4 top-3.5 text-slate-400"></i>
+                <input type="text" value="${vocabSearchQuery}" oninput="vocabSearchQuery = this.value; renderCurrentSection();" placeholder="ابحث عن كلمة بالعربية أو بالألمانية..." class="w-full pr-11 pl-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+
+              <button onclick="showOnlySavedFlashcards = !showOnlySavedFlashcards; renderCurrentSection();" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 border ${showOnlySavedFlashcards ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'}">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>${showOnlySavedFlashcards ? 'عرض كل قاموس المستوى' : `كلماتي المحفوظة (${savedFlashcards.length})`}</span>
+              </button>
+            </div>
+
+            <!-- Category Pills + Color Legend -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${[
+                  { id: 'all', label: 'الكل' },
+                  { id: 'nouns', label: 'الأسماء (Nomen)' },
+                  { id: 'verbs', label: 'الأفعال (Verben)' },
+                  { id: 'adjectives', label: 'الصفات (Adjektive)' },
+                  { id: 'prepositions', label: 'حروف الجر والروابط' }
+                ].map(cat => `
+                  <button onclick="vocabCategoryFilter = '${cat.id}'; renderCurrentSection();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${vocabCategoryFilter === cat.id ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}">
+                    ${cat.label}
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- Gender Color Legend -->
+              <div class="flex items-center gap-2 text-[11px] font-bold">
+                <span class="text-slate-400">الأجناس:</span>
+                <span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">der مذكر</span>
+                <span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">die مؤنث</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">das محايد</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vocabulary Cards Grid -->
+          ${list.length === 0 ? `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-800">
+              <i class="fa-solid fa-folder-open text-4xl text-slate-300 dark:text-slate-600 mb-3"></i>
+              <p class="text-sm font-bold text-slate-500">لا توجد مفردات مطابقة لبحثك الحالي.</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${list.map((item, idx) => {
+                const isSaved = savedFlashcards.includes(item.de);
+                const fullWordToSpeak = item.article ? `${item.article} ${item.de}` : item.de;
+                const wBtn = `voc-w-${idx}`;
+                const exBtn = `voc-ex-${idx}`;
+
+                return `
+                  <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-amber-400 transition flex flex-col justify-between gap-4">
+                    <div>
+                      <div class="flex items-start justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          ${getArticleBadgeHtml(item.article)}
+                          <span class="de-text text-lg sm:text-xl font-black text-slate-900 dark:text-white">${item.de}</span>
+                          ${item.plural ? `<span class="de-text text-xs text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">(${item.plural})</span>` : ''}
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          <button id="${wBtn}" onclick="speakGerman('${escapeQuotes(fullWordToSpeak)}', '${wBtn}')" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 text-slate-700 dark:text-slate-200 flex items-center justify-center transition" title="نطق الكلمة">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                          </button>
+                          <button onclick="toggleSaveFlashcard('${escapeQuotes(item.de)}')" class="w-9 h-9 rounded-xl border ${isSaved ? 'bg-amber-100 dark:bg-amber-950 border-amber-400 text-amber-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500'} flex items-center justify-center transition" title="حفظ في كلماتي">
+                            <i class="fa-solid fa-bookmark text-xs"></i>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400 mb-3">${item.ar}</div>
+                    </div>
+
+                    <!-- Example Sentence -->
+                    <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-3 border border-slate-200/80 dark:border-slate-700/80">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <p class="de-text text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">${item.exDe}</p>
+                        <button id="${exBtn}" onclick="speakGerman('${escapeQuotes(item.exDe)}', '${exBtn}')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 hover:bg-amber-500 text-slate-700 dark:text-slate-200 text-[11px] font-bold border border-slate-200 dark:border-slate-600 shrink-0 transition">
+                          <i class="fa-solid fa-play"></i>
+                        </button>
+                      </div>
+                      <p class="text-xs text-slate-500 dark:text-slate-400">${item.exAr}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. SECTION 3: GRAMMAR ENCYCLOPEDIA
+    // =========================================================================
+    function renderGrammarEncyclopedia(container, grammarList) {
+      let html = `<div class="space-y-6">`;
+
+      grammarList.forEach((rule, rIdx) => {
+        html += `
+          <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-7">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">${rule.title}</h3>
+            </div>
+
+            <div class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 rounded-xl p-4 mb-5">
+              ${rule.explanation}
+            </div>
+
+            ${rule.table ? `
+              <div class="overflow-x-auto mb-5 rounded-xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-right text-xs sm:text-sm">
+                  <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-extrabold">
+                    <tr>
+                      ${rule.table.headers.map(h => `<th class="px-4 py-3 border-b border-slate-200 dark:border-slate-700">${h}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    ${rule.table.rows.map(row => `
+                      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                        ${row.map((cell, cIdx) => `
+                          <td class="px-4 py-2.5 ${cIdx === 0 || cIdx === row.length - 1 ? 'font-german font-bold text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'}">
+                            ${cell}
+                          </td>
+                        `).join('')}
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">أمثلة تطبيقية مع النطق الواضح:</h4>
+            <div class="space-y-3">
+              ${rule.examples.map((ex, eIdx) => {
+                const btnId = `gram-ex-${rIdx}-${eIdx}`;
+                return `
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+                    <div>
+                      <p class="de-text text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-1">${ex.de}</p>
+                      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${ex.ar}</p>
+                    </div>
+                    <button id="${btnId}" onclick="speakGerman('${escapeQuotes(ex.de)}', '${btnId}')" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-white dark:bg-slate-700 hover:bg-amber-500 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 text-xs font-bold transition flex items-center gap-2 shrink-0">
+                      <i class="fa-solid fa-volume-high"></i>
+                      <span>استماع</span>
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 9. SECTION 4: READING & LISTENING TEXTS (4 PER LEVEL)
+    // =========================================================================
+    function answerReadingQuestion(textIdx, optIdx, correctIdx) {
+      const key = `${currentLevel}-${textIdx}`;
+      readingQuizState[key] = { selected: optIdx, correct: correctIdx };
+      if (optIdx === correctIdx) {
+        addXP(15);
+        showToast("إجابة صحيحة في فهم المقروء! (+15 XP)");
+      }
+      renderCurrentSection();
+    }
+
+    function toggleElVisibility(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function renderReadingTexts(container, readingList) {
+      let html = `<div class="space-y-8">`;
+
+      readingList.forEach((article, aIdx) => {
+        const fullGerman = article.paragraphs.map(p => p.de).join(' ');
+        const fullBtn = `read-full-${aIdx}`;
+        const qKey = `${currentLevel}-${aIdx}`;
+        const qAns = readingQuizState[qKey];
+
+        html += `
+          <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="bg-emerald-950 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full mb-2">
+                  ${article.badge}
+                </span>
+                <h3 class="text-lg sm:text-xl font-black">${article.title}</h3>
+              </div>
+              <button id="${fullBtn}" onclick="speakGerman('${escapeQuotes(fullGerman)}', '${fullBtn}')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center gap-2 shrink-0 shadow">
+                <i class="fa-solid fa-headphones"></i>
+                <span>استماع للنص كاملاً</span>
+              </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+              ${article.paragraphs.map((p, pIdx) => {
+                const pBtn = `rp-${aIdx}-${pIdx}`;
+                const tId = `rt-${aIdx}-${pIdx}`;
+                return `
+                  <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                      <p class="de-text text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed">${p.de}</p>
+                      <button id="${pBtn}" onclick="speakGerman('${escapeQuotes(p.de)}', '${pBtn}')" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-700 hover:bg-amber-500 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 flex items-center justify-center shrink-0 transition">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                      </button>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+                      <p id="${tId}" class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-400 font-medium">${p.ar}</p>
+                      <button onclick="toggleElVisibility('${tId}')" class="text-[11px] font-bold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 mr-3 shrink-0">
+                        إخفاء/إظهار الترجمة
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+
+              <!-- Difficult Words Glossary -->
+              ${article.difficultWords ? `
+                <div class="bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 rounded-xl p-4">
+                  <div class="text-xs font-extrabold text-amber-800 dark:text-amber-300 mb-2">
+                    <i class="fa-solid fa-book-bookmark ml-1"></i> مفردات هامة من النص:
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${article.difficultWords.map(dw => `
+                      <span class="inline-flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-amber-200 dark:border-slate-700 px-3 py-1 rounded-lg text-xs">
+                        <strong class="de-text text-slate-900 dark:text-white">${dw.de}</strong>
+                        <span class="text-slate-400">=</span>
+                        <span class="text-slate-700 dark:text-slate-300 font-semibold">${dw.ar}</span>
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- Reading Comprehension Question -->
+              ${article.question ? `
+                <div class="bg-slate-100/80 dark:bg-slate-800/90 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700">
+                  <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 mb-1">اختبار فهم المقروء (Leseverstehen):</div>
+                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-3">${article.question.q}</h4>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    ${article.question.options.map((opt, oIdx) => {
+                      let cls = "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-amber-400";
+                      if (qAns) {
+                        if (oIdx === article.question.correct) {
+                          cls = "bg-emerald-50 dark:bg-emerald-950 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-extrabold";
+                        } else if (oIdx === qAns.selected) {
+                          cls = "bg-rose-50 dark:bg-rose-950 border-rose-500 text-rose-800 dark:text-rose-200";
+                        }
+                      }
+                      return `
+                        <button onclick="answerReadingQuestion(${aIdx}, ${oIdx}, ${article.question.correct})" class="p-3 rounded-xl border text-right text-xs sm:text-sm font-bold transition ${cls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 10. SECTION 5: INTERACTIVE QUIZ BANK
+    // =========================================================================
+    function renderExerciseBank(container, exercises) {
+      if (currentQuizIndex >= exercises.length) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-8 text-center max-w-xl mx-auto">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white mb-2">ممتاز! أكملت تمارين المستوى ${currentLevel}</h3>
+            <p class="text-slate-600 dark:text-slate-400 mb-6">نتيجتك هي <span class="font-extrabold text-emerald-600">${quizScore}</span> من <span class="font-extrabold">${exercises.length}</span></p>
+            <button onclick="currentQuizIndex = 0; quizScore = 0; quizAnswered = false; selectedOptionIndex = null; renderCurrentSection();" class="px-6 py-3 rounded-xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-extrabold text-sm transition shadow">
+              <i class="fa-solid fa-rotate-right ml-2"></i> إعادة الاختبار
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = exercises[currentQuizIndex];
+      const pct = Math.round((currentQuizIndex / exercises.length) * 100);
+
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="bg-slate-50 dark:bg-slate-800/80 px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">السؤال ${currentQuizIndex + 1} من ${exercises.length}</span>
+            <span class="text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 px-3 py-1 rounded-full">
+              ${q.type === 'listening' ? 'تمرين استماع صوتي 🎧' : 'قواعد ومفردات ✍️'}
+            </span>
+          </div>
+
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5">
+            <div class="bg-emerald-500 h-1.5 transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+
+          <div class="p-6">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-4 leading-relaxed">${q.question}</h3>
+
+            <div class="mb-6">
+              <button id="quiz-spk-btn" onclick="speakGerman('${escapeQuotes(q.audioText)}', 'quiz-spk-btn')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm transition flex items-center gap-2 border border-slate-200 dark:border-slate-700">
+                <i class="fa-solid fa-volume-high text-amber-500"></i>
+                <span>استمع للنطق الألماني</span>
+              </button>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              ${q.options.map((opt, idx) => {
+                let style = "border-slate-200 dark:border-slate-700 hover:border-amber-400 bg-white dark:bg-slate-800/50 text-slate-800 dark:text-slate-200";
+                let badge = `<span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-german font-bold text-xs flex items-center justify-center">${['A','B','C','D'][idx]}</span>`;
+
+                if (quizAnswered) {
+                  if (idx === q.correct) {
+                    style = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 ring-2 ring-emerald-500/30";
+                    badge = `<span class="w-7 h-7 rounded-lg bg-emerald-500 text-white text-xs flex items-center justify-center"><i class="fa-solid fa-check"></i></span>`;
+                  } else if (idx === selectedOptionIndex) {
+                    style = "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200";
+                    badge = `<span class="w-7 h-7 rounded-lg bg-rose-500 text-white text-xs flex items-center justify-center"><i class="fa-solid fa-xmark"></i></span>`;
+                  } else {
+                    style = "border-slate-200 dark:border-slate-800 opacity-60";
+                  }
+                }
+
+                return `
+                  <button onclick="handleQuizChoice(${idx})" ${quizAnswered ? 'disabled' : ''} class="w-full p-4 rounded-xl border-2 text-right font-bold transition flex items-center justify-between gap-3 ${style}">
+                    <span class="text-sm sm:text-base">${opt}</span>
+                    ${badge}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${quizAnswered ? `
+              <div class="p-4 rounded-xl mb-5 ${selectedOptionIndex === q.correct ? 'bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'}">
+                <div class="font-extrabold text-sm mb-1">
+                  ${selectedOptionIndex === q.correct ? '✅ إجابة صحيحة! (+20 XP)' : '❌ إجابة غير صحيحة'}
+                </div>
+                <p class="text-xs sm:text-sm leading-relaxed">${q.explanation}</p>
+              </div>
+              <button onclick="currentQuizIndex++; quizAnswered = false; selectedOptionIndex = null; renderCurrentSection();" class="w-full py-3.5 rounded-xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-extrabold text-sm transition shadow">
+                السؤال التالي <i class="fa-solid fa-arrow-left mr-2"></i>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleQuizChoice(idx) {
+      if (quizAnswered) return;
+      const q = encyclopedia[currentLevel].exercises[currentQuizIndex];
+      quizAnswered = true;
+      selectedOptionIndex = idx;
+      if (idx === q.correct) {
+        quizScore++;
+        addXP(20);
+        speakGerman(q.audioText);
+      }
+      renderCurrentSection();
+    }
+
+    // =========================================================================
+    // 11. SECTION 6: SMART AI TRANSLATOR & GRAMMAR ANALYZER (GEMINI_API)
+    // =========================================================================
+    let lastTranslatedGerman = "";
+
+    function renderSmartTranslator(container) {
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-language"></i>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">المترجم الذكي ومحلل القواعد</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">ترجمة فورية بين العربية والألمانية مع تحليل الكلمات وتوليد أمثلة</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <select id="trans-dir" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold rounded-xl px-3 py-2 focus:outline-none">
+                <option value="ar-to-de">من العربية إلى الألمانية (AR → DE)</option>
+                <option value="de-to-ar">من الألمانية إلى العربية (DE → AR)</option>
+              </select>
+            </div>
+
+            <textarea id="trans-input" rows="3" placeholder="اكتب جملة أو كلمة... مثلاً: أريد حجز موعد عند الطبيب غداً صباحاً" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 p-3.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-amber-400 mb-3"></textarea>
+
+            <button id="trans-btn" onclick="executeSmartTranslation()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-extrabold text-sm transition flex items-center justify-center gap-2 shadow">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>ترجمة وتحليل القواعد وتوليد أمثلة</span>
+            </button>
+
+            <div id="trans-result" class="hidden mt-5 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-400">الترجمة الدقيقة:</span>
+                <button id="trans-play-btn" onclick="if(lastTranslatedGerman) speakGerman(lastTranslatedGerman, 'trans-play-btn')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-volume-high"></i>
+                  <span>نطق الألمانية</span>
+                </button>
+              </div>
+              <div id="trans-main-output" class="text-lg font-black text-slate-900 dark:text-white leading-relaxed"></div>
+              <div id="trans-grammar-box" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700 leading-relaxed"></div>
+              <div id="trans-examples-box" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Quick Reference & Common Idioms -->
+          <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-1">عبارات ألمانية ذهبية للحياة اليومية</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">اضغط للاستماع المباشر إلى النطق الألماني</p>
+
+            <div class="space-y-3">
+              ${[
+                { de: "Könnten Sie mir bitte weiterhelfen?", ar: "هل يمكنك مساعدتي من فضلك؟", lvl: "B1" },
+                { de: "Ich habe eine Frage zu diesem Thema.", ar: "لدي سؤال حول هذا الموضوع.", lvl: "A2" },
+                { de: "Das kommt darauf an.", ar: "هذا يعتمد على الظروف / حسب الحالة.", lvl: "B1" },
+                { de: "Es tut mir leid, ich habe mich verspätet.", ar: "أنا آسف، لقد تأخرت.", lvl: "A2" },
+                { de: "Ich bin damit völlig einverstanden.", ar: "أنا موافق على ذلك تماماً.", lvl: "B1" },
+                { de: "Können Sie das bitte etwas langsamer wiederholen?", ar: "هل يمكنك تكرار ذلك ببطء أكثر من فضلك؟", lvl: "A2" }
+              ].map((item, i) => {
+                const bId = `idiom-btn-${i}`;
+                return `
+                  <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="de-text text-sm font-extrabold text-slate-900 dark:text-white">${item.de}</span>
+                        <span class="text-[10px] font-german font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">${item.lvl}</span>
+                      </div>
+                      <div class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">${item.ar}</div>
+                    </div>
+                    <button id="${bId}" onclick="speakGerman('${escapeQuotes(item.de)}', '${bId}')" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-700 hover:bg-amber-500 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 flex items-center justify-center shrink-0 transition">
+                      <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function executeSmartTranslation() {
+      const input = document.getElementById('trans-input').value.trim();
+      const dir = document.getElementById('trans-dir').value;
+      const btn = document.getElementById('trans-btn');
+      const resBox = document.getElementById('trans-result');
+      const mainOut = document.getElementById('trans-main-output');
+      const gramBox = document.getElementById('trans-grammar-box');
+      const exBox = document.getElementById('trans-examples-box');
+
+      if (!input) {
+        showToast("يرجى إدخال نص للترجمة أولاً.", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري الترجمة والتحليل...</span>`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const prompt = dir === 'ar-to-de'
+        ? `Translate this Arabic text into natural German (A1-B1 level). Provide: 1) germanText, 2) arabicText, 3) grammarAnalysisArabic (explain articles der/die/das, verb infinitives, and sentence structure in Arabic), 4) two extra German example sentences with Arabic translations. Text: "${input}"`
+        : `Translate this German text into clear Arabic. Provide: 1) germanText, 2) arabicText, 3) grammarAnalysisArabic (explain key German words, articles der/die/das, verb infinitives, and grammar structure in Arabic), 4) two extra German example sentences with Arabic translations. Text: "${input}"`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              germanText: { type: "STRING" },
+              arabicText: { type: "STRING" },
+              grammarAnalysisArabic: { type: "STRING" },
+              extraExamples: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    de: { type: "STRING" },
+                    ar: { type: "STRING" }
+                  }
+                }
+              }
+            },
+            required: ["germanText", "arabicText", "grammarAnalysisArabic", "extraExamples"]
+          }
+        }
+      };
+
+      try {
+        const response = await fetchWithRetry(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!raw) throw new Error("No content");
+
+        const parsed = JSON.parse(raw);
+        lastTranslatedGerman = parsed.germanText;
+
+        resBox.classList.remove('hidden');
+        if (dir === 'ar-to-de') {
+          mainOut.className = "de-text text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-relaxed";
+          mainOut.textContent = parsed.germanText;
+        } else {
+          mainOut.className = "text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-relaxed";
+          mainOut.textContent = parsed.arabicText;
+        }
+
+        gramBox.innerHTML = `<span class="font-extrabold text-indigo-600 dark:text-indigo-400 ml-1">💡 تحليل القواعد والمفردات:</span> ${parsed.grammarAnalysisArabic}`;
+
+        if (parsed.extraExamples && parsed.extraExamples.length > 0) {
+          exBox.innerHTML = `
+            <div class="text-xs font-extrabold text-slate-500 pt-1">أمثلة إضافية للاستعمال:</div>
+            ${parsed.extraExamples.map((ex, idx) => `
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                <div>
+                  <div class="de-text text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">${ex.de}</div>
+                  <div class="text-xs text-slate-500">${ex.ar}</div>
+                </div>
+                <button id="ai-ex-${idx}" onclick="speakGerman('${escapeQuotes(ex.de)}', 'ai-ex-${idx}')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-volume-high text-xs"></i>
+                </button>
+              </div>
+            `).join('')}
+          `;
+        }
+        addXP(5);
+      } catch (err) {
+        resBox.classList.remove('hidden');
+        mainOut.textContent = "تعذر الاتصال بخدمة الترجمة الذكية حالياً. يمكنك استخدام العبارات الجاهزة على الجانب.";
+        gramBox.textContent = "تأكد من اتصالك بالإنترنت لتشغيل التحليل الذكي.";
+        exBox.innerHTML = "";
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> <span>ترجمة وتحليل القواعد وتوليد أمثلة</span>`;
+      }
+    }
+
+    async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+      for (let i = 0; i < retries; i++) {
+        try {
+          const res = await fetch(url, options);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res;
+        } catch (err) {
+          if (i === retries - 1) throw err;
+          await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+        }
+      }
+    }
+
+    // =========================================================================
+    // 12. BOOTSTRAP APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      updateGlobalStats();
+      selectLevel('A1');
+      selectTab('lessons');
+    });
+  </script>
+</body>
+</html>
